@@ -10,3 +10,5 @@
 Installation guides and adapters for other harnesses, vendor-specific model rosters, the original harness manifest, and the unrelated automation pack are outside this fork's scope. The guide and entry points describe this fork's behavior. They do not claim that upstream remains byte-for-byte identical or that this repository is authored by the upstream maintainers.
 
 The root `plugin.json` uses the portable Agent Plugins format with this fork's identity. The upstream authorship and source revision remain recorded above and in the preserved notices.
+
+Prompt guidance targets GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra. The [model-tuning reference](skills/brrr-mode/references/model-tuning.md) records official sources and the fork's focused adaptations; the [validation record](docs/prompt-validation.md) distinguishes observed smoke-check results from broader claims.

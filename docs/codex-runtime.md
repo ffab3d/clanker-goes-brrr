@@ -1,6 +1,6 @@
 # Codex runtime contract
 
-This fork targets Codex. The live session's tools, instructions, and permissions determine what can run. Check a capability when the task needs it; do not make every task perform a setup survey.
+This fork targets **GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra in Codex**. The live session's tools, instructions, and permissions determine what can run. Check a capability when the task needs it; do not make every task perform a setup survey.
 
 ## Native integration
 
@@ -18,8 +18,16 @@ Use the connected GitHub tools or an already authenticated `gh` CLI. The bundled
 
 For a long-running command, retain its process/session handle and collect its result. For work that must outlive the current turn, use an available scheduling or automation facility only within the user's authorization. A skill cannot keep a session alive by declaring a loop. The CLI supports scripted execution and session resume; an external scheduler is a separate capability. See [Non-interactive mode](https://developers.openai.com/codex/noninteractive).
 
-## What this fork optimizes
+API reasoning persistence requires supported host configuration. A skill instruction or task checkpoint does not enable it, extend a session's lifetime, or establish that a Codex surface exposes the API feature. Use the actual runtime's capabilities and preserve a checkpoint when useful. See [Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning).
 
-OpenAI's [current prompting guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) identifies early stopping, unnecessary testing from old prompts, and bloated mandatory skill reads as risks. This fork responds with an observable completion condition, focused checks, and a small router that loads details only when needed.
+## Prompt calibration
 
-The remaining protections are workflow choices: preserve the user's authorization across turns, checkpoint material decisions, reconcile resumed state with the actual artifact, give parallel writers clear ownership, and require evidence for success claims. They do not imply that Codex lacks compaction, session persistence, or delegation.
+Guidance reviewed on **2026-12-11**. OpenAI's [GPT-6.3 prompting guidance](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices) recommends starting with the existing prompt, removing broad formatting, coding, and frontend instructions individually, and comparing the same tasks at production reasoning settings. Preserve repository conventions, design requirements, and output formats that the application depends on.
+
+For this three-model mix, keep Astra's goals and constraints lean, give Luna explicit inputs, scope, outputs, and checks for successive work units, and ground Terra's visual or writing tasks in references or audience requirements. The [model-tuning reference](../skills/brrr-mode/references/model-tuning.md) connects these adaptations to official guidance and supplies cases to evaluate them. The Luna and Terra adaptations are engineering choices derived from documented use cases, with the shared completion contract preserved.
+
+The [GPT-6 family guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#prompting-best-practices) labels its behavioral examples as GPT-6 Astra observations and calls for evaluation on the chosen model and workload. Apply useful targeted guidance to Luna and Terra through the profiles above, without treating every older Astra observation as a demonstrated property of those models.
+
+Our design choices are a small router, explicit completion checks, scoped delegation, and checkpoints that are reconciled with current artifacts. Use targeted instructions when an observed gap requires them: independent judgment on criticism, completion despite a replaceable implementation obstacle, useful progress updates, or audience-appropriate writing. Retain the user's actual requirements and the runtime's boundaries. None of these choices implies that Codex lacks compaction, session persistence, or delegation.
+
+For a prompt or skill comparison, keep the model, reasoning settings, tools, relevant context, and acceptance checks fixed unless one is the declared variable. Assess each target separately; a result on Astra does not establish the effect on Luna or Terra. Record actual configuration and unrun targets. The [evaluation guide](guide/09-make-it-yours.md#author-and-test-a-focused-skill) describes the local workflow; source review or a small smoke check does not establish a model-wide improvement.

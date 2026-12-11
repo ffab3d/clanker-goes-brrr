@@ -9,8 +9,15 @@ State the result and how to recognize it. Add constraints and evidence already a
 - The evidence needed to trust the outcome.
 - Scope such as “read only,” “preserve behavior,” or “open a PR.”
 - A review gate when the user specifically wants one.
+- The intended audience and required response form when the result is a draft, one-line status, schema, or other constrained output.
 
 State a suspected cause as a hypothesis. Ask for a brief restatement when the source report could mean several things. Do not prescribe a long chain of skills unless the sequence itself matters.
+
+## Fit this model mix
+
+This bundle is maintained for GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra. Keep the user's selected model. Astra gets a clear outcome with room to choose methods; Luna gets concrete work units and completion checks; Terra's visual and writing tasks get explicit references, audience, and evidence. These choices do not restrict which tasks each model can attempt. See [model tuning](../../brrr-mode/references/model-tuning.md) for sources and comparison cases.
+
+Start with the existing prompt. Try removing redundant broad formatting, coding-style, or frontend rules one at a time. Preserve required conventions, designs, and output formats. Compare the same tasks at the model and reasoning settings actually used; do not assume one model's result transfers to the others.
 
 ## Load relevant context
 

@@ -4,7 +4,7 @@
 
 ## What goes in a prompt
 
-A useful prompt carries the goal, a check for completion, relevant evidence, and real constraints. Include whichever are already known; Codex should investigate facts it can obtain itself.
+A useful prompt carries the goal, a check for completion, relevant evidence, and real constraints. Preserve required schemas, repository conventions, design requirements, and user-selected output formats. Codex should investigate facts it can obtain itself.
 
 ```text
 $brrr-mode the csv export drops its last row. failing job id is 4812. reproduce it, fix the cause, and verify the 60k-row fixture exports every row. show the row counts before and after.
@@ -22,7 +22,9 @@ The common routes are:
 | Resolve an empirical design choice | Prototype |
 | No existing playbook fits | figure-it-out |
 
-The [playbooks](../../skills/brrr-mode/playbooks/) hold the details. A small change does not need every supporting skill or a large plan.
+The [playbooks](../../skills/brrr-mode/playbooks/) hold the details. Start from the existing prompt; remove generic style, coding, or frontend directions individually when the model's defaults already meet the need. Check the effect against the same task and application requirements. A small change does not need every supporting skill or a large plan.
+
+Use the [active model's adjustment](../../skills/brrr-mode/references/model-tuning.md). For Astra, keep the goal and acceptance evidence explicit while allowing the method to change. For Luna, specify each unit's input, scope, output, and check, with the complete goal still visible. For Terra, provide the visual reference or current UI state, or the audience and source facts a writing task needs. These adjustments guide the selected model; they do not choose one.
 
 ## Separate the symptom from your hypothesis
 

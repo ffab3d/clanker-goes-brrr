@@ -23,7 +23,11 @@ For TypeScript changes, [`typescript-best-practices`](../../skills/typescript-be
 
 [`deslop`](../../skills/deslop/SKILL.md), [`control-cli`](../../skills/control-cli/SKILL.md), and [`control-ui`](../../skills/control-ui/SKILL.md) are bundled here. There is no separate skill package to install for those steps.
 
-Before delivery, inspect the diff for dead compatibility paths, unsupported guards, redundant comments, and unrelated changes. Keep cleanup within the task's scope. [`unslop`](../../skills/unslop/SKILL.md) and [`technical-writing`](../../skills/technical-writing/SKILL.md) help make the explanation precise.
+Before delivery, inspect the diff for dead compatibility paths, unsupported guards, redundant comments, and unrelated changes. Keep cleanup within the task's scope. Use [`unslop`](../../skills/unslop/SKILL.md) or [`technical-writing`](../../skills/technical-writing/SKILL.md) for a concrete writing need, retaining the user's style and required document format.
+
+When drafting a PR description, release note, or message for another audience, use internal working context to inform the draft. The [Terra adjustment](../../skills/brrr-mode/references/model-tuning.md) makes the audience, purpose, source facts, and required form explicit. Include the facts and explanation the recipient needs; keep unrelated debugging history and instructions to the agent out of the intended message.
+
+For visual work on Terra, retain the supplied reference and relevant viewport or interaction state, observe the current surface, and inspect the result after acting. A visual task still needs the same truthful verification as a coding task; inaccessible or unobserved behavior remains a gap.
 
 [`no-comments`](../../skills/no-comments/SKILL.md) uses the [Comment Sicko brief](../../agents/comment-sicko.md) for a focused review. Preserve legal notices, useful public contracts, and proven constraints. A reviewer's dislike of a comment is not evidence that the constraint or suppression can safely be removed.
 

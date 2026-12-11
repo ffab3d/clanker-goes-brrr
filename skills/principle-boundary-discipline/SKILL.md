@@ -1,10 +1,12 @@
 ---
 name: principle-boundary-discipline
-description: "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
+description: "Use when deciding where validation, error handling, or framework adapters belong. Trace which boundary establishes an invariant and whether later operations preserve it."
 ---
 
 # Boundary Discipline
 
-Validate, narrow types, and handle errors where data crosses a system boundary (CLI args, config files, external APIs, network). Inside, trust the types: no re-validation and no redundant nil checks. Parse raw data into domain types at the boundary, and keep transport and framework types out of the public surface. Business logic lives in pure functions with no framework dependencies. The shell that calls them is thin.
+Identify where data enters the system, what guarantees the caller needs, and how those guarantees are established. Parse external data into an appropriate model using the repository's existing validation conventions. Preserve transport types when they are part of the intended public contract.
 
-Two tests. Is this data crossing a boundary right now? If not, the validation is redundant. Can this be a pure function the shell just calls? If yes, extract it.
+- Remove repeated validation only when the earlier check proves the same invariant for every relevant caller and intervening operations preserve it. Static types alone do not prove that runtime inputs, shared state, or persisted data remain valid.
+- Keep internal guards that enforce a distinct invariant, contain a failure, or protect against mutation and concurrency. Check the guard's purpose before treating it as redundant.
+- Extract pure logic when doing so clarifies a substantive rule or separates a difficult dependency in the requested change. Preserve a clear local implementation when extraction would only add indirection.

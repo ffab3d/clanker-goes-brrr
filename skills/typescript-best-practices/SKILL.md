@@ -1,29 +1,24 @@
 ---
 name: typescript-best-practices
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+description: "Use for TypeScript type or API design questions involving narrowing, invariants, inference, or ambiguous signatures. Apply the relevant technique within existing repository conventions."
 ---
 
 # TypeScript best practices
 
-Apply the **type-system-discipline** principle skill first.
+Start with the specific type or API problem in the requested change. Preserve public contracts, the repository's conventions, and its supported TypeScript version. Choose the techniques that resolve that problem.
 
-| Rule | Summary |
+| Technique | When it helps |
 |------|---------|
-| Discriminated unions | Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. |
-| Branded types | Brand primitives with `& { readonly __brand: "X" }` so they can't be mixed up. Validate once at the boundary. A brand comes from a verifying type guard (`input is AgentId`), never from `as`. |
-| Constructive modeling | Build the shape so the illegal value can't be constructed. `[T, ...T[]]` for non-empty, `[T, T][]` for even length, `start` plus `duration` for a range. Not a runtime guard, not a wish for refinement types. |
-| Simplest total type | Keep `T[]` while every operation on it stays total. Strengthen to `NonEmpty<T>` only where the loose type forces `!`, a cast, or a "should never happen" throw. |
-| `unknown` over `any` | External data is `unknown`. |
-| Schemas before guards | Before hand-writing a property-by-property type guard, use the repository's runtime schema library and infer the type from the schema, such as `z.infer`. |
-| No `as` casts | Every `as` is a runtime crash waiting. Cast only after validation. |
-| Narrowing hierarchy | Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`. |
-| Type guards | Must verify the claim. A lying guard is worse than `as` because the bug hides behind a name that says it's safe. Name them `isX` or `hasX`. |
-| Exhaustiveness | Inline `const _exhaustive: never = x;` in default arms so the compiler errors when a new variant is added. |
-| `satisfies` over `as` | Validates the value without widening literal types. |
-| Boundary validation | Parse where data crosses in, into a named domain type. `Record<string, unknown>` (however spelled) stops at that parse. Trust types inside. See the **boundary-discipline** principle skill. |
-| Schema-derived types | Reach for `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof` before declaring a new interface. |
-| Object args | Pass objects, not positional, so argument order is self-documenting. Skip on hot paths (per-frame render, tokenizers, parsers). |
-| Real tests | Don't mock what you can run. Prefer the framework's real test primitives with leak/disposable checks, and verify UI in a running build. Mock only what you can't run locally. |
-| Structured telemetry | Prefer structured logger diagnostics with enough context to debug from an id. No `console.log` in shipped code. |
+| Discriminated unions | Variants have different required data or mutually exclusive states. Follow the existing discriminant convention; optional fields remain appropriate for independent values. |
+| Branded types | Mixing semantically different primitives is a plausible source of bugs. Use the repository's brand convention and establish the invariant at construction. |
+| Collection invariants | A function requires a nonempty collection or fixed grouping. A tuple can express that contract; keep ordinary arrays or an optional result when empty input is legitimate. Mutable aliases can still invalidate a runtime invariant. |
+| Boundary validation | Treat unvalidated input as `unknown` where practical. Reuse an existing parser or schema, or write a guard that verifies the claim. Keep checks for guarantees that can change after parsing. |
+| Narrowing and assertions | Use the narrowing operation that matches the data. A type assertion does not validate runtime input; reserve it for a justified invariant or toolchain limitation and keep its scope small. `as const` serves a different purpose. |
+| Exhaustiveness | The code owns a closed union and must handle every variant. Use the repository's exhaustiveness pattern; preserve required handling of unknown external variants. |
+| `satisfies` | Check an expression against a type while retaining its useful inferred shape. This is a compile-time check, with contextual typing, rather than runtime validation. |
+| Derived types | A schema or existing type owns the same contract. Use inference or utility types when they avoid drift; declare a separate interface when it intentionally defines a different boundary. |
+| Argument shape | Named options clarify a confusing signature. Preserve established positional APIs and compatibility unless changing the interface is part of the task. |
 
-Examples: `references/patterns.md`.
+Use the repository's existing test and logging conventions for the behavior being changed. TypeScript alone does not require a new test strategy, logger, or prerequisite skill.
+
+For syntax examples, consult the relevant section of [patterns.md](references/patterns.md) and apply it to the actual contract.

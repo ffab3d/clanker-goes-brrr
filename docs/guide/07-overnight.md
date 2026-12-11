@@ -15,9 +15,11 @@ This carries the goal, completion checks, work location, requested delivery, and
 
 ## Work in verifiable units
 
-For each meaningful unit, make the smallest justified change, run the relevant check, and record the result. If several attempts fail for the same reason, test the premise before repeating the approach. Do not silently relax the finish condition to claim success.
+For each meaningful unit, make the smallest justified change, run the relevant check, and record the result. If the chosen implementation creates an obstacle, change that approach within the task's scope. A real user constraint, policy boundary, or inaccessible dependency can block work; a replaceable implementation choice usually calls for another approach. Complete unaffected work and clarify before substituting a materially different outcome.
 
-Use the [Autonomous run playbook](../../skills/brrr-mode/playbooks/autonomous-run.md) for sustained execution and [`show-me-your-work`](../../skills/show-me-your-work/SKILL.md) for decisions worth auditing. A decision log records choices and evidence; it does not need to transcribe every tool call.
+Luna's [work-unit adjustment](../../skills/brrr-mode/references/model-tuning.md) makes each unit's input, owned scope, output, and check explicit. Finishing one unit is progress toward the shared goal; continue through the remaining units. Astra and Terra retain the same whole-task completion requirement.
+
+If attempts fail for the same reason, test the premise before repeating them. Use the [Autonomous run playbook](../../skills/brrr-mode/playbooks/autonomous-run.md) for sustained execution and [`show-me-your-work`](../../skills/show-me-your-work/SKILL.md) for consequential decisions. When the surface and output contract allow updates, report natural milestones roughly every minute during active work. Skip unchanged waiting updates. A decision log records choices and evidence; it does not need to transcribe every tool call.
 
 ## Keep a checkpoint
 

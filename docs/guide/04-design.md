@@ -27,7 +27,7 @@ A useful design names the state, its owner, the boundary, and the observable con
 $arena compare two cache key formats. show how each handles invalidation and schema changes, then recommend one.
 ```
 
-Each attempt gets the same goal and evaluation criteria, with its own output location. The parent reads the results and verifies the selected approach. Fresh workers can bring different perspectives while inheriting the same Codex model; a second vendor is not required.
+Each attempt gets the same goal and evaluation criteria, with its own output location. The parent reads the results and verifies the selected approach. Fresh workers can bring different perspectives while inheriting the same Codex model. The [Astra, Luna, and Terra adjustments](../../skills/brrr-mode/references/model-tuning.md) change the brief's emphasis while retaining these shared criteria; comparing designs does not require changing models.
 
 A separate judge must actually be a separate worker. If the current surface cannot delegate, run the alternatives sequentially and disclose that the comparison came from one agent.
 
@@ -38,6 +38,8 @@ $interrogate review this branch. don't change code. keep findings that show a re
 ```
 
 A reviewer should name the affected path and show a reproducible failure or a concrete logical counterexample. An unsupported concern stays a question. The parent owns triage and any repair.
+
+Evaluate user criticism by the same evidence. Investigate uncertainty, explain a conclusion that remains supported, and acknowledge and correct an actual error. A challenge is a reason to check the work, not to agree automatically or defend the original answer regardless of the result.
 
 ## Keep plans executable
 

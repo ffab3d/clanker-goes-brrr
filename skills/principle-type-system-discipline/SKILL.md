@@ -1,14 +1,15 @@
 ---
 name: principle-type-system-discipline
-description: "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas."
+description: "Use when a type model or API permits a concrete invalid state, ambiguous value, or unhandled variant. Choose representations that enforce useful domain rules without unnecessary ceremony."
 ---
 
 # Type System Discipline
 
-Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
+Identify the domain rule the type should express and the existing contract it must preserve. Strengthen the model where the compiler can prevent a meaningful mistake without spreading unnecessary complexity to callers.
 
-- **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
-- **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the boundary that returns the typed model.
-- **Derive types from authoritative schemas.** When a schema file owns a shape, derive the type from it instead of hand-rolling a parallel one.
+- Consider a discriminated union when variants have different required data. Preserve optional fields when their independence is part of the domain, and handle unknown variants according to the compatibility contract.
+- Consider distinct or branded types when confusing values would cause a plausible error and their construction can establish the intended invariant. Semantic differences alone do not require a brand.
+- Validate runtime data where the needed guarantee is first established. Check what existing parsers, schemas, or trusted interfaces already guarantee; retain checks for invariants that types cannot express or preserve.
+- Derive from an authoritative schema when the types represent the same contract. Keep a separate domain interface when it intentionally isolates a different responsibility or a stable public API.
 
-For TypeScript syntax, see the **typescript-best-practices** skill.
+For a TypeScript-specific modeling question, the [TypeScript skill](../typescript-best-practices/SKILL.md) contains related techniques.

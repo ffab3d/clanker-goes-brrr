@@ -1,10 +1,12 @@
 ---
 name: architect
-description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for $architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape."
+description: "Resolve consequential interface or architecture decisions using the requirements, existing code, and a proportionate comparison. Use for $architect, 'architect this', or 'design this'."
 ---
 
 # Architect
 
-Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
+Identify the decision, required outcome, and constraints. Inspect the relevant callers, ownership boundaries, and existing patterns. Reuse a suitable design already established in the project.
 
-For a large or contested design, run the **arena** skill instead of sketching alone.
+Compare materially different alternatives when the choice remains consequential and uncertain. Use the smallest useful sketches, signatures, examples, or prototypes to assess compatibility, state ownership, failure modes, and implementation cost. The decision does not require a fixed number of alternatives or a full-system redesign.
+
+Use the [arena](../arena/SKILL.md) workflow when independent candidates would help settle the question. Stop exploring once the evidence supports a choice. Explain its tradeoffs and continue implementation when that is already part of the request; return the design when design is the requested deliverable.

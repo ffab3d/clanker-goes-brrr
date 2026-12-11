@@ -1,6 +1,6 @@
 # Make it yours
 
-Start from repeated evidence about what helps your work. Add a skill or a check when it changes a future decision, and remove instructions whose only effect is extra ceremony.
+Start from the existing prompt and observed results. Remove redundant broad instructions one at a time before adding more steering. Preserve application contracts and the user's requirements, and keep a change when evidence shows that it helps the actual workload. The [runtime contract](../codex-runtime.md#prompt-calibration) records the prompting guidance behind this approach.
 
 ## Draft a personal mode
 
@@ -40,7 +40,11 @@ The [Authoring a skill playbook](../../skills/brrr-mode/playbooks/authoring-a-sk
 
 Two specialized generators already exist: [`create-verification-skill`](../../skills/create-verification-skill/SKILL.md) for app behavior and [`create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) for a property checked by a suitable verifier. Their maintenance skills keep the instructions aligned with code changes.
 
-For a substantial behavioral revision, use the [Eval playbook](../../skills/brrr-mode/playbooks/eval.md) with a realistic task and a clean starting context. Give workers the task and artifacts, not the expected answer or your diagnosis. Judge observed work and evidence rather than claims of instruction-following.
+For a substantial behavioral revision, use the [Eval playbook](../../skills/brrr-mode/playbooks/eval.md) on the same representative tasks at the model and reasoning settings used in production. This fork's intended targets are GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra. Use the [shared and model-specific cases](../../skills/brrr-mode/references/model-tuning.md#compare-changes-where-they-will-run) for the coverage being claimed: common completion and format checks, concrete multi-unit work for Luna, visual or audience-specific work for Terra, and flexible methods under lean constraints for Astra.
+
+Record the actual model, settings, tools, relevant context, and acceptance checks; hold them fixed within each before/after comparison. Keep examples and expected outputs needed by the application, while withholding grading material and your proposed diagnosis from independent workers. A comparison on one target does not establish behavior on the other two. Preserve the configured model unless a supported comparison was authorized, and mark unavailable targets as not run.
+
+Check both the requested result and the application contracts. Judge observed artifacts and evidence rather than claims of instruction-following. If the production configuration is unavailable, state that limitation; source review or a smoke check cannot establish the change's production effect. Use enough trials to resolve the decision, without turning a routine wording edit into a benchmark.
 
 ## Keep the change reviewable
 

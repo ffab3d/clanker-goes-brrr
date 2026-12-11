@@ -15,7 +15,7 @@ Read [setup](../../docs/guide/01-setup.md) for bundle layout, discovery, and exp
 
 The local CLI/IDE shorthand is `$brrr-mode`, or a skill selected through `/skills`. Other Codex surfaces use their available skill picker. If discovery is unavailable but the source is readable, give the absolute path to `skills/brrr-mode/SKILL.md`. Do not claim a skill is installed merely because its file was read.
 
-[setup-pstack](../setup-pstack/SKILL.md) checks project instructions, tools, and verification. Workers inherit the active model unless the user selects a supported alternative. There is no mandatory per-role vendor roster.
+[setup-pstack](../setup-pstack/SKILL.md) checks project instructions, tools, and verification. This bundle targets GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra. Workers inherit the user's configured model; [model tuning](../brrr-mode/references/model-tuning.md) explains the focused guidance and how to evaluate it.
 
 Check only the state that changes the answer. Missing app verification may justify [create-verification-skill](../create-verification-skill/SKILL.md); an expensive concurrency property may justify [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Avoid turning a small question into a setup interview.
 

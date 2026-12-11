@@ -20,7 +20,7 @@ Use the environment's available skill-authoring instructions. For repository sou
 
 Write `SKILL.md` with `name` and `description` frontmatter. Name the concrete triggers and use `$<name>-mode` for explicit invocation. If the user wants an opt-in mode, use supported `agents/openai.yaml` metadata with `policy.allow_implicit_invocation: false`; do not promise that a skill remains loaded forever.
 
-Cluster only real preferences, such as response style, autonomy, delegation, verification, and code discipline. Reference existing skills rather than copying their contents. Preserve the supplied skill bundle's paths. Apply **unslop** to the draft.
+Cluster only real preferences, such as response style, autonomy, delegation, verification, and code discipline. Reference existing skills rather than copying their contents. Preserve the supplied skill bundle's paths and the user's intended wording; use **unslop** only when prose cleanup is needed.
 
 ## Validate and deliver
 

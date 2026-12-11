@@ -1,31 +1,30 @@
 ---
 name: correct
-description: "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for $correct."
+description: "Investigate recurring repository mistakes and apply a justified correction or prevention measure. Evaluate feedback against evidence and keep changes within scope. Use for $correct or a requested recurring-error audit."
 ---
 
 # Correct
 
-The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
+Use the correction or repository scope the user supplied. Separate a requested preference or changed requirement from a claim about how the system works. Honor the requested outcome, and assess technical claims against the code, requirements, and observed behavior before adopting them.
 
-Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
+## Establish the problem
 
-## Find the mistake classes
+Read relevant supplied feedback, commits, reverts, tests, and operational instructions. Identify the actual failure and its cause. For a recurring-error audit, group supported examples and prioritize by consequence and recurrence.
 
-First, read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
+If feedback is mistaken or evidence is incomplete, explain the specific disagreement or uncertainty. Do not change a correct implementation or encode a false rule merely to agree. A valid one-off correction can warrant a local fix without a new repository policy.
 
-## Fix each class at the highest level that works
+## Correct within scope
 
-1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
-2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
-3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
-4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
+Choose the smallest maintainable change that addresses the supported cause. Depending on the problem, that may be a direct fix, a clearer interface, a type constraint, an existing check, a targeted behavior test, or a useful explanation. Consider a larger structural change only when its benefit and the authorized scope justify it.
 
-## Fix and prove
+Reuse enforcement that already exists. Add a check when it protects against a meaningful recurrence and its maintenance cost is justified. Retain documentation needed to explain requirements, ownership, or rationale even when code enforces part of the rule.
 
-Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Record necessary exceptions where the repository expects them, with a reason and narrow scope. Follow any approval rule the project actually requires; do not invent a separate approval gate.
+Complete the authorized correction and affected verification. Do not automatically widen it into a refactor, CI change, or rule table. Report useful prevention work outside the task's scope separately.
 
-## Keep the rule table
+## Verify and record
 
-Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
+Check the corrected behavior with the relevant existing verification. A new enforcement check should catch the supported violation and allow a legitimate case. Do not add tests solely to mirror a reversible wording or style change.
 
-**Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
+Record a lasting rule or exception where the repository expects it only when future work needs that information. Preserve real project approval requirements and stop additional checks once the remaining risk is covered.
+
+**Reply:** the evidence, correction, prevention measure if justified, verification performed, and any unresolved or unadopted feedback.

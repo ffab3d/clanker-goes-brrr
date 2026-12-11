@@ -9,3 +9,9 @@ Match the user's visual target and verify the actual rendered result.
 5. Stop when the requested criterion is met. If an external rendering constraint prevents it, show the remaining difference and explain the concrete limit. Deliver the artifact or use **Opening a PR** as requested.
 
 **Reply:** what matched, capture conditions, comparison result, reference paths, and any remaining difference.
+
+#### When the task includes animation
+
+Specify the intended motion and its observable timing, contact, and continuity. Use the project's stack or a suitable tool; WebGL and Blender are examples, not required dependencies. Keep the requested aesthetic, including stylized movement. When physical realism is required, check plausible motion, anatomy, contact, and scene composition; a flat warp of a generated still does not establish those properties.
+
+Inspect the rendered sequence and transitions between frames when the runtime can expose them, not only selected stills. For example, a planted foot should hold contact until the step calls for movement. Check a representative loop or interaction under the same playback conditions. If only still images or source inspection are available, report that coverage and leave motion unverified. Do not add an animation workflow to a static visual task.

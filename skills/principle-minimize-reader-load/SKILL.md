@@ -1,14 +1,14 @@
 ---
 name: principle-minimize-reader-load
-description: "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope."
+description: "Use when a concrete readability problem makes data flow, state ownership, or a call path hard to follow. Evaluate whether indirection and mutable state help the reader."
 ---
 
 # Minimize Reader Load
 
-Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both.
+Start with the question a reader needs to answer: where a value comes from, what can change it, or which code owns a decision. Inspect the relevant path before changing its structure.
 
-- Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
-- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
-- Name an invariant once at the boundary, not in every consumer.
+- Consider inlining a forwarding wrapper when it obscures the path without providing a useful name, contract, dependency boundary, or test seam. Caller count alone does not determine its value.
+- Keep mutable state close to its owner when that makes updates easier to trace. Derive values when doing so removes synchronization work, while preserving required caching and lifecycle behavior.
+- Give important invariants a clear home and make their consumers understandable in context. Follow the repository's naming and abstraction conventions.
 
-The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
+Judge the change by whether the relevant behavior is easier to explain and trace. Keep the refactor within the requested scope.

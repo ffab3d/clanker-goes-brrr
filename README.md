@@ -4,6 +4,20 @@ Codex-first engineering workflows, powered by `brrr-mode` and adapted from pstac
 
 This repository is the source bundle. Keep its `skills/`, `agents/`, and supporting files together. See [setup](docs/guide/01-setup.md) for skill discovery and [upstream sources](UPSTREAMS.md) for attribution and licenses.
 
+## Three-model focus
+
+The intended Codex models are **GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra**. The workflow adapts its guidance to the model already selected:
+
+| Model | Emphasis |
+|---|---|
+| GPT-6.3 Astra | Explicit goals, real constraints, and acceptance evidence; flexible implementation methods and little extra scaffolding. |
+| GPT-6 Luna | Concrete inputs, scope, output, and checks for each unit; complete the whole goal and check the final reply's format separately from saved files. |
+| GPT-6.1 Terra | Current visual state and reference evidence for UI work; audience, purpose, source facts, and required form for writing. |
+
+All three share the same completion, authorization, and verification contract. These are engineering choices for this model mix; [model tuning](skills/brrr-mode/references/model-tuning.md) records their sources and comparison cases. The bundle preserves the configured model and reasoning settings.
+
+The [prompt validation record](docs/prompt-validation.md) documents a small exercise on all three targets, including the initial Luna format failure, the targeted correction, and the limits of the successful rerun.
+
 ## Start a task
 
 When the skills are available to Codex, invoke the entry point explicitly:
@@ -28,7 +42,7 @@ Use [`setup-pstack`](skills/setup-pstack/SKILL.md) to check the project's instru
 | Confusing a plausible report with proof | Record what actually ran, its result, and the artifact or revision it checked. Report unavailable checks as gaps. |
 | Overlapping workers or fictional tool capabilities | Give workers explicit scopes and use the tools the current session exposes. Inherit the active model unless the user chooses supported alternatives. |
 
-These are workflow risks the port is designed to reduce. They are not claims that every Codex version has the same limitations. [Codex runtime guidance](docs/codex-runtime.md) separates documented behavior from the precautions used here.
+Use these controls for observed workflow gaps. Start with the existing prompt and model defaults, remove redundant broad instructions one at a time, and retain the conventions, design requirements, and output formats the application relies on. Compare changes on representative tasks at production reasoning settings. [Codex runtime guidance](docs/codex-runtime.md) records the GPT-6.3 and family guidance reviewed for this approach and its evidence limits.
 
 ## The work loop
 

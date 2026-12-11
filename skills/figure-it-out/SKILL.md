@@ -1,51 +1,32 @@
 ---
 name: figure-it-out
-description: "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for $figure-it-out or 'figure it out'."
+description: "Design and execute a bounded workflow when no narrower playbook fits, scaling planning, verification, and evidence to the task. Use for $figure-it-out, 'figure it out', or a cross-cutting change without an established method."
 ---
 
 # Figure it out
 
-When the task matches no playbook, design one. Write a short sequence of verifiable units, then execute it. Planning supports the requested outcome; do not stop after delivering a plan unless the user asked for a plan only.
+Define the requested result and a practical route to it, then execute. A plan is the final deliverable only when the user requested planning alone.
 
-## Start
+## Frame the work
 
-Use the available plan tool for genuinely multi-step work; otherwise keep a brief checklist in the task checkpoint. Read only the principles needed for the current decision. Continue authorized work after planning.
+Identify the acceptance criteria, authorized scope, applicable constraints, and observed unknowns. Use an available plan tool or a short checklist when it helps manage dependencies. Communicate the meaningful assumptions and proceed without an extra approval step for work already authorized.
 
-## Phase A: Frame
+## Choose a method
 
-Ground first, then commit. Don't start the run until you can state:
+- Break the work into coherent units based on dependencies and risk. Investigate an uncertainty early when it could invalidate the approach.
+- Reuse existing code, tools, and checks. Add scaffolding, a prototype, or a new verification path only when the task needs it. Load a specialist workflow only for a concrete unresolved need.
+- Delegate independent slices when it saves time or improves quality. Give writers isolated worktrees or disjoint file and output ownership, with a clear goal and expected evidence. Respect tool availability, concurrency, and the session's model settings. Work sequentially when delegation is unavailable.
 
-- The definition of done as a falsifiable predicate (the **prove-it-works** principle skill).
-- Scope, including concrete units and observed blockers. Do not invent effort estimates when the work has not been measured.
-- The checks needed for the actual risk. High blast radius gets stronger evidence; reversible local changes get proportionate checks. Required repository gates still apply.
+## Execute and adapt
 
-Briefly communicate the framing and proceed within the authorization already given. Record a checkpoint before compaction or handoff. Ask only for a material missing decision or a real permission boundary.
+Make coherent changes and inspect the resulting artifacts. Verify at points where the result can answer a meaningful question; do not rerun checks after every trivial step. Inspect delegated output and evidence before integrating it, and repeat checks invalidated by that integration.
 
-## Phase B: Design the workflow
+If a chosen method fails, diagnose the failure and replace self-imposed choices within the original scope. A blocked approach does not by itself make the requested outcome impossible. Preserve user-required methods, real permission boundaries, and existing user work. Complete unaffected parts while resolving the blocker. Ask before changing the required outcome or when a material decision or access requirement remains unresolved.
 
-Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first. Scaffold and verification come before features (the **foundational-thinking** principle skill).
+Keep enough evidence and decision context for the task to be reviewed or resumed. Use the current plan or checkpoint; add a repository audit artifact when the user requests it or the project requires one. Do not create a committed log or new enforcement rule solely to satisfy this workflow.
 
-- Reuse the smallest existing check that proves the target behavior. Capture a baseline when comparison matters; build a new harness only when the current ones cannot expose the relevant failure.
-- For consequential design uncertainty, use the **architect** skill and a bounded comparison when needed. Skip it for mechanical work whose shape is already concrete. A second arena over a settled design is over-engineering (the **laziness-protocol** principle skill).
-- Decide what fans out. Parallelize only across seams, and give each writer an isolated worktree or disjoint files and output paths (the **separate-before-serializing-shared-state** principle skill). Respect the available concurrency and inherit the session's Codex settings. Without delegation, run the slices sequentially.
-- Write the designed phase list down. That list is what the human reviews.
+## Verify and deliver
 
-Then execute the design. Track its units in the current plan or checkpoint. Run each under the Phase C loop discipline, and weave the Phase D log through them, a row as each step lands, rather than saving the whole trail for the end.
+Check the integrated result against the requested acceptance criteria. Match verification to the changed behavior and its consequences, and honor required repository gates. Stop additional checking when the known risk is covered. An unavailable or inconclusive check is a gap, never a pass.
 
-## Phase C: Run the loop
-
-Each unit is an experiment. State the hypothesis, make the smallest change, measure against the predicate on the real artifact, keep it if it advanced, revert it if it didn't. Apply the **sequence-verifiable-units** principle skill, verifying each unit before starting the next instead of batching checks at the end.
-
-- Verify by inspecting the artifact, never a self-report. When something passes too easily, suspect the observation method before the system.
-- Inspect delegated work and its evidence. Use an independent reviewer when the risk warrants one and the session supports delegation. If a worker games the gate, reject that result and tighten the verification contract. If the gate itself is wrong, fix the gate in its own change rather than routing around it.
-- A verdict is VERIFIED, NOT VERIFIED, or INCONCLUSIVE. Inconclusive is not a pass. Don't hide a negative.
-
-## Phase D: Keep the audit trail
-
-Log the run via the **show-me-your-work** skill. figure-it-out's work is usually ambitious enough to commit the trail so the reviewer can read it in the PR. The trail plus the diff is what lets the human come back and trust the work.
-
-## Phase E: Verify and hand back
-
-Check the integrated result against the Phase A predicate on the relevant real artifact. Stop additional checking once the known risk and required gates are covered. If blocked, record the exact failed command or missing capability, completed work, and next action. Encode any recurring correction as a gate, a lint rule, a check, or a script (the **encode-lessons-in-structure** principle skill).
-
-**Reply:** the playbook you designed, the rigor level and why, the decision-trail path, what's verified against the predicate, and what's still open.
+Deliver the requested result with the important decisions, verification actually performed, and any remaining gap. If blocked, give the concrete failed action or missing capability, completed work, and the next step needed to finish.
