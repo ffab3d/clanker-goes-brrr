@@ -21,7 +21,7 @@ Read applicable `AGENTS.md`/`AGENTS.override.md` files, relevant `.agents/skills
 
 ## Evaluate uncertain instructions
 
-When the user requests evidence of effectiveness or a consequential instruction remains uncertain, use the poteto-mode [Eval playbook](../poteto-mode/playbooks/eval.md). Define representative tasks, an objective rubric, a budget, and a prune rule before running. Compare the smallest relevant variants using isolated inputs and fresh reviewers where supported. Inherit session settings; different vendors are not a requirement.
+When the user requests evidence of effectiveness or a consequential instruction remains uncertain, use the brrr-mode [Eval playbook](../brrr-mode/playbooks/eval.md). Define representative tasks, an objective rubric, a budget, and a prune rule before running. Compare the smallest relevant variants using isolated inputs and fresh reviewers where supported. Inherit session settings; different vendors are not a requirement.
 
 Grade artifacts without identifying the condition. Check tool traces for leakage only when those traces are actually available. Report missing instrumentation and avoid claims about which instructions were read if that cannot be observed. Apply conclusions only within the tested scope; preserve required constraints.
 

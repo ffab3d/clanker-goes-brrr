@@ -6,12 +6,12 @@ Build a verifiable unit, check it, then continue. Keep the original finish condi
 
 | Task | Example prompt |
 |---|---|
-| Bug | `$poteto-mode this command emits two records after a retry. reproduce it, fix the cause, and verify.` |
-| Feature | `$poteto-mode add a --json flag. preserve the existing text output and verify both forms.` |
-| Refactor | `$poteto-mode move parsing into one module. record the current output and prove behavior is unchanged.` |
-| Performance | `$poteto-mode startup takes 1.8s on this fixture. profile it and show the measured effect of the fix.` |
+| Bug | `$brrr-mode this command emits two records after a retry. reproduce it, fix the cause, and verify.` |
+| Feature | `$brrr-mode add a --json flag. preserve the existing text output and verify both forms.` |
+| Refactor | `$brrr-mode move parsing into one module. record the current output and prove behavior is unchanged.` |
+| Performance | `$brrr-mode startup takes 1.8s on this fixture. profile it and show the measured effect of the fix.` |
 
-The matching [playbook](../../skills/poteto-mode/playbooks/) supplies the useful sequence. For sustained work on one metric, the [Hillclimb playbook](../../skills/poteto-mode/playbooks/hillclimb.md) holds the measurement method fixed while testing hypotheses.
+The matching [playbook](../../skills/brrr-mode/playbooks/) supplies the useful sequence. For sustained work on one metric, the [Hillclimb playbook](../../skills/brrr-mode/playbooks/hillclimb.md) holds the measurement method fixed while testing hypotheses.
 
 ## Use a failing check when it helps
 

@@ -1,9 +1,9 @@
 ---
-name: poteto-mode
-description: Complete engineering work with concise communication, deliberate delegation, simple code, and evidence. Use when the user requests poteto mode or this workflow.
+name: brrr-mode
+description: Complete engineering work with concise communication, deliberate delegation, simple code, and evidence. Use when the user requests brrr mode or this workflow.
 ---
 
-# Poteto mode for Codex
+# Brrr mode for Codex
 
 Own the requested outcome through implementation, relevant execution, inspection, and fixes. Continue until the result is complete or a concrete blocker requires the user. An initial patch, a plan, or a worker's report is an intermediate result.
 

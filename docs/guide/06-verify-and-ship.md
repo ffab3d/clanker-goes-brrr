@@ -5,7 +5,7 @@ Use evidence that answers the acceptance question. A build checks compilation; a
 ## State the finish condition
 
 ```text
-$poteto-mode add json output. preserve the current text output, ensure the json parses, and run both against the sample project. include the results.
+$brrr-mode add json output. preserve the current text output, ensure the json parses, and run both against the sample project. include the results.
 ```
 
 | Change | Useful verification |
@@ -58,20 +58,20 @@ Use [`maintain-formal-verification-skill`](../../skills/maintain-formal-verifica
 ## Open the PR
 
 ```text
-$poteto-mode open the PR with a focused diff and verification evidence in the description.
+$brrr-mode open the PR with a focused diff and verification evidence in the description.
 ```
 
-The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) checks the branch, diff, and actual test results before creating the requested PR. Its description explains the problem, change, resulting behavior, and material limitations.
+The [Opening a PR playbook](../../skills/brrr-mode/playbooks/opening-a-pr.md) checks the branch, diff, and actual test results before creating the requested PR. Its description explains the problem, change, resulting behavior, and material limitations.
 
 ## Track or land a PR
 
-The [Babysit playbook](../../skills/poteto-mode/playbooks/babysit.md) reads current checks and review state, handles authorized repairs, and reports what remains. A status question calls for status; it does not silently authorize unrelated writes or merging.
+The [Babysit playbook](../../skills/brrr-mode/playbooks/babysit.md) reads current checks and review state, handles authorized repairs, and reports what remains. A status question calls for status; it does not silently authorize unrelated writes or merging.
 
 ```text
-$poteto-mode check PR 123. what's blocking it?
+$brrr-mode check PR 123. what's blocking it?
 ```
 
-The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) handles an instruction to merge or land. It checks current evidence and repository gates for the revision being delivered. Keep the user's existing authorization; ask only for a genuinely missing decision or an enforced approval.
+The [Shipping playbook](../../skills/brrr-mode/playbooks/shipping.md) handles an instruction to merge or land. It checks current evidence and repository gates for the revision being delivered. Keep the user's existing authorization; ask only for a genuinely missing decision or an enforced approval.
 
 For stacks, verify the dependencies and deliver in the order they require. A green check on a parent does not establish that a changed child is ready. A future task or wake-up also requires an actual scheduling capability; the skill file itself does not provide one.
 

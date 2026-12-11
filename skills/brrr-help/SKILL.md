@@ -1,11 +1,11 @@
 ---
-name: poteto-help
-description: Explain this Codex-first poteto bundle, help choose a skill or playbook, and troubleshoot setup or workflow questions. Use when the user explicitly asks for poteto-help.
+name: brrr-help
+description: Explain this Codex-first brrr bundle, help choose a skill or playbook, and troubleshoot setup or workflow questions. Use when the user explicitly asks for brrr-help.
 ---
 
-# Poteto help
+# Brrr help
 
-Answer the question, give a useful prompt when needed, and link the source you read. A help question gets help. An instruction to perform engineering work routes to [poteto-mode](../poteto-mode/SKILL.md) and starts that work.
+Answer the question, give a useful prompt when needed, and link the source you read. A help question gets help. An instruction to perform engineering work routes to [brrr-mode](../brrr-mode/SKILL.md) and starts that work.
 
 Read the relevant source before describing its behavior. Use the current checkout's version. For user-facing links, use an accessible local file or this fork's GitHub file at the known ref; do not link upstream behavior as though it describes this port.
 
@@ -13,7 +13,7 @@ Read the relevant source before describing its behavior. Use the current checkou
 
 Read [setup](../../docs/guide/01-setup.md) for bundle layout, discovery, and explicit invocation. Read [runtime guidance](../../docs/codex-runtime.md) when the answer depends on current Codex capabilities. Keep the bundle together and resolve its real path before following sibling resources.
 
-The local CLI/IDE shorthand is `$poteto-mode`, or a skill selected through `/skills`. Other Codex surfaces use their available skill picker. If discovery is unavailable but the source is readable, give the absolute path to `skills/poteto-mode/SKILL.md`. Do not claim a skill is installed merely because its file was read.
+The local CLI/IDE shorthand is `$brrr-mode`, or a skill selected through `/skills`. Other Codex surfaces use their available skill picker. If discovery is unavailable but the source is readable, give the absolute path to `skills/brrr-mode/SKILL.md`. Do not claim a skill is installed merely because its file was read.
 
 [setup-pstack](../setup-pstack/SKILL.md) checks project instructions, tools, and verification. Workers inherit the active model unless the user selects a supported alternative. There is no mandatory per-role vendor roster.
 
@@ -21,7 +21,7 @@ Check only the state that changes the answer. Missing app verification may justi
 
 ## Pick a workflow
 
-Default to `poteto-mode` for an implementation request. Name a supporting skill when its distinct outcome fits the question.
+Default to `brrr-mode` for an implementation request. Name a supporting skill when its distinct outcome fits the question.
 
 | Need | Source |
 |---|---|
@@ -50,7 +50,7 @@ Default to `poteto-mode` for an implementation request. Name a supporting skill 
 
 For an unlisted skill, read its description and route by the actual task.
 
-Playbooks are resources inside `poteto-mode`. “Check this PR” selects Babysit for status; “land the stack” selects Shipping for authorized delivery. “Take over this branch” selects Session pickup. “Prepare PRs, don't merge” selects Autopilot-stack. The [entry point](../poteto-mode/SKILL.md) owns the full routing table.
+Playbooks are resources inside `brrr-mode`. “Check this PR” selects Babysit for status; “land the stack” selects Shipping for authorized delivery. “Take over this branch” selects Session pickup. “Prepare PRs, don't merge” selects Autopilot-stack. The [entry point](../brrr-mode/SKILL.md) owns the full routing table.
 
 A request for a plan can stop at the plan. A request to build should continue through implementation and verification. [Prompting](references/prompting.md) and [recipes](references/recipes.md) give examples.
 

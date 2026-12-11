@@ -1,6 +1,6 @@
 # Task checkpoint
 
-Use this shape for work that spans many steps, a handoff, or an interruption. Keep one note per task in a persistent workspace location, such as `notes/poteto/<task>.md`, or the project's existing task store. Avoid temporary directories for the only copy. Store no credentials or private transcript dumps. Respect the project's rules about committing task notes.
+Use this shape for work that spans many steps, a handoff, or an interruption. Keep one note per task in a persistent workspace location, such as `notes/brrr/<task>.md`, or the project's existing task store. Avoid temporary directories for the only copy. Store no credentials or private transcript dumps. Respect the project's rules about committing task notes.
 
 ```markdown
 # <task>

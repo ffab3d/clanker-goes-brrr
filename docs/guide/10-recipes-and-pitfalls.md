@@ -5,7 +5,7 @@ Use real paths, symptoms, and completion checks. The task can be brief when the 
 ## Understand or review
 
 ```text
-$poteto-mode investigate why the cache survives logout. don't edit code. separate observed behavior from hypotheses.
+$brrr-mode investigate why the cache survives logout. don't edit code. separate observed behavior from hypotheses.
 ```
 
 ```text
@@ -19,15 +19,15 @@ $interrogate review the whole branch. keep findings that demonstrate a real bug 
 ## Build and verify
 
 ```text
-$poteto-mode reproduce the duplicate write with the saved fixture, fix the cause, and rerun the same check.
+$brrr-mode reproduce the duplicate write with the saved fixture, fix the cause, and rerun the same check.
 ```
 
 ```text
-$poteto-mode add --json output. preserve the existing text output and verify both against the sample project.
+$brrr-mode add --json output. preserve the existing text output and verify both against the sample project.
 ```
 
 ```text
-$poteto-mode move the parser into one module with no behavior change. compare the old and new results on the fixtures.
+$brrr-mode move the parser into one module with no behavior change. compare the old and new results on the fixtures.
 ```
 
 ```text
@@ -47,15 +47,15 @@ $swarm check each package against its check script. use disjoint scopes and retu
 ## Continue or hand off
 
 ```text
-$poteto-mode continue from the checkpoint. preserve the original acceptance checks and verify the current branch before using old results.
+$brrr-mode continue from the checkpoint. preserve the original acceptance checks and verify the current branch before using old results.
 ```
 
 ```text
-$poteto-mode migrate all callers, delete the old API, and verify the fixtures. keep a checkpoint and open a PR when ready.
+$brrr-mode migrate all callers, delete the old API, and verify the fixtures. keep a checkpoint and open a PR when ready.
 ```
 
 ```text
-$poteto-mode prepare these changes as verified PRs. leave merging to me.
+$brrr-mode prepare these changes as verified PRs. leave merging to me.
 ```
 
 ## Correct drift

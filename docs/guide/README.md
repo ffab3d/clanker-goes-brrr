@@ -1,9 +1,9 @@
-# The Codex poteto guide
+# The Codex brrr guide
 
-Describe the result you want and how to recognize it. `poteto-mode` supplies a workflow that carries the task through execution and verification.
+Describe the result you want and how to recognize it. `brrr-mode` supplies a workflow that carries the task through execution and verification.
 
 1. [Set up the bundle](01-setup.md). Discover the skills or load the entry point by its absolute path.
-2. [Route work through poteto-mode](02-poteto-mode.md). Give a goal, evidence, and scope.
+2. [Route work through brrr-mode](02-brrr-mode.md). Give a goal, evidence, and scope.
 3. [Understand the code](03-understand.md). Trace current behavior and recover the reasons behind it.
 4. [Design the change](04-design.md). Settle ownership and test the important unknowns.
 5. [Build and clean](05-build-and-clean.md). Make a small, verifiable change.
@@ -16,7 +16,7 @@ Describe the result you want and how to recognize it. `poteto-mode` supplies a w
 The [runtime guidance](../codex-runtime.md) explains the Codex assumptions this port uses. Each guide page stands alone; read the page needed for the current task.
 
 ```text
-$poteto-mode the export writes duplicate rows when a retry lands mid-run. reproduce it, fix it, and verify the saved fixture.
+$brrr-mode the export writes duplicate rows when a retry lands mid-run. reproduce it, fix it, and verify the saved fixture.
 ```
 
-If you only want help choosing a workflow, use [`poteto-help`](../../skills/poteto-help/SKILL.md). An instruction to perform work starts that work; a question about how the skills work gets an explanation.
+If you only want help choosing a workflow, use [`brrr-help`](../../skills/brrr-help/SKILL.md). An instruction to perform work starts that work; a question about how the skills work gets an explanation.

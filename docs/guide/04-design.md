@@ -10,8 +10,8 @@ Settle the decisions that would be expensive to undo. Most routine changes can f
 | Compare independent solutions to one brief | [`arena`](../../skills/arena/SKILL.md) |
 | Cover independent packages or checks | [`swarm`](../../skills/swarm/SKILL.md) |
 | Challenge a concrete diff | [`interrogate`](../../skills/interrogate/SKILL.md) |
-| Settle an observable uncertainty | [Prototype playbook](../../skills/poteto-mode/playbooks/prototype.md) |
-| Coordinate several dependent changes | [Multi-phase plan](../../skills/poteto-mode/playbooks/multi-phase-plan.md) |
+| Settle an observable uncertainty | [Prototype playbook](../../skills/brrr-mode/playbooks/prototype.md) |
+| Coordinate several dependent changes | [Multi-phase plan](../../skills/brrr-mode/playbooks/multi-phase-plan.md) |
 
 ## Settle the caller's view
 
@@ -44,7 +44,7 @@ A reviewer should name the affected path and show a reproducible failure or a co
 A plan names the next useful steps and how each will be checked. For implementation requests, planning is part of the task and work continues into execution. When the user explicitly asks for a plan or a review gate, honor that boundary.
 
 ```text
-$poteto-mode plan the parser migration as small verifiable PRs. stop after the plan so I can review the sequence.
+$brrr-mode plan the parser migration as small verifiable PRs. stop after the plan so I can review the sequence.
 ```
 
 Do not create a large plan, a design panel, and a prototype for every simple edit. Add a step only when it resolves a real uncertainty or required gate.

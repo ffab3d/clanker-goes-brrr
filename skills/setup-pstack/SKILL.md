@@ -1,6 +1,6 @@
 ---
 name: setup-pstack
-description: "Check that the Codex poteto workflow can find its skills, repository instructions, tools, and verification commands. Use for $setup-pstack, setting up this backport, or diagnosing missing workflow capabilities."
+description: "Check that the Codex brrr workflow can find its skills, repository instructions, tools, and verification commands. Use for $setup-pstack, setting up this backport, or diagnosing missing workflow capabilities."
 ---
 
 # Set up pstack for Codex
@@ -11,7 +11,7 @@ Inspect the current environment and make the requested setup usable. Keep the us
 
 Follow Codex's instruction hierarchy from the repository root through the working directory, preferring `AGENTS.override.md` over `AGENTS.md` in the same directory, plus any instructions scoped to files you will touch. Honor the global instructions already loaded. Do not overwrite them with a second policy file.
 
-Locate `poteto-mode` in the session's skill catalog or from a supplied path. Read its `SKILL.md`, and confirm that the sibling skills and referenced resources exist. A repository's top-level `skills/` folder is source; do not report it as installed merely because it exists.
+Locate `brrr-mode` in the session's skill catalog or from a supplied path. Read its `SKILL.md`, and confirm that the sibling skills and referenced resources exist. A repository's top-level `skills/` folder is source; do not report it as installed merely because it exists.
 
 For a standard local Codex installation, repository skills are discovered under `.agents/skills/` and user skills under `~/.agents/skills/`. Follow the current environment's skill installation mechanism when it provides one. Preserve the complete bundle's relative structure, because skills reference siblings and shared docs. Use the repository README's installation instructions. Change installation or configuration only as needed for the user's setup request.
 
@@ -29,4 +29,4 @@ If a needed capability is missing, choose an available path: sequential work wit
 
 ## 4. Finish
 
-Report how to invoke `$poteto-mode`, the source or installation path you verified, working verification commands, and concrete missing capabilities. Distinguish readiness from checks actually run. Continue any authorized setup fixes. Only ask for a decision when the remaining step requires information, access, or a consequential choice the user has not already supplied.
+Report how to invoke `$brrr-mode`, the source or installation path you verified, working verification commands, and concrete missing capabilities. Distinguish readiness from checks actually run. Continue any authorized setup fixes. Only ask for a decision when the remaining step requires information, access, or a consequential choice the user has not already supplied.

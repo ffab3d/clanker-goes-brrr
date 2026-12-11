@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "clanker-goes-brrr",
   "version": "0.1.0",
-  "description": "Codex-first poteto workflows for focused implementation, bounded delegation, durable task context, and evidence-based verification.",
+  "description": "Codex-first brrr workflows for focused implementation, bounded delegation, durable task context, and evidence-based verification.",
   "author": {
     "name": "ffab3d"
   },
@@ -11,7 +11,7 @@
   "license": "MIT",
   "keywords": [
     "codex",
-    "poteto-mode",
+    "brrr-mode",
     "pstack",
     "workflow",
     "skills",

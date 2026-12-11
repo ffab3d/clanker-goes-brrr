@@ -33,14 +33,14 @@ $correct agents keep adding config flags without registering them in the schema.
 ## Author and test a focused skill
 
 ```text
-$poteto-mode write a skill for verifying database migrations in this repository.
+$brrr-mode write a skill for verifying database migrations in this repository.
 ```
 
-The [Authoring a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md) uses the available authoring guidance, validates the skill's structure and resource paths, and exercises executable helpers. Keep the entry point short and put detailed procedures in linked resources.
+The [Authoring a skill playbook](../../skills/brrr-mode/playbooks/authoring-a-skill.md) uses the available authoring guidance, validates the skill's structure and resource paths, and exercises executable helpers. Keep the entry point short and put detailed procedures in linked resources.
 
 Two specialized generators already exist: [`create-verification-skill`](../../skills/create-verification-skill/SKILL.md) for app behavior and [`create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) for a property checked by a suitable verifier. Their maintenance skills keep the instructions aligned with code changes.
 
-For a substantial behavioral revision, use the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) with a realistic task and a clean starting context. Give workers the task and artifacts, not the expected answer or your diagnosis. Judge observed work and evidence rather than claims of instruction-following.
+For a substantial behavioral revision, use the [Eval playbook](../../skills/brrr-mode/playbooks/eval.md) with a realistic task and a clean starting context. Give workers the task and artifacts, not the expected answer or your diagnosis. Judge observed work and evidence rather than claims of instruction-following.
 
 ## Keep the change reviewable
 

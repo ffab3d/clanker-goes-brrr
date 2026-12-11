@@ -4,7 +4,7 @@ This fork targets Codex. The live session's tools, instructions, and permissions
 
 ## Native integration
 
-Codex discovers local skills in `.agents/skills` along the repository path and in `~/.agents/skills`. It supports symlinked skill directories. Invoke with `$poteto-mode` or select through `/skills`. Optional `agents/openai.yaml` can set `policy.allow_implicit_invocation: false` for an explicitly selected workflow. Keep this bundle together so sibling skill and script paths resolve. See [Build skills](https://developers.openai.com/codex/skills).
+Codex discovers local skills in `.agents/skills` along the repository path and in `~/.agents/skills`. It supports symlinked skill directories. Invoke with `$brrr-mode` or select through `/skills`. Optional `agents/openai.yaml` can set `policy.allow_implicit_invocation: false` for an explicitly selected workflow. Keep this bundle together so sibling skill and script paths resolve. See [Build skills](https://developers.openai.com/codex/skills).
 
 Keep repository conventions in a small `AGENTS.md`. Codex combines global and scoped project instructions, with nearer guidance taking precedence; the combined project guidance has a default size limit. Avoid copying this whole workflow into always-loaded instructions. See [AGENTS.md discovery](https://developers.openai.com/codex/guides/agents-md).
 

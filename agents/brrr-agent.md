@@ -1,4 +1,4 @@
-# Poteto delegate brief
+# Brrr delegate brief
 
 This is a role brief for a Codex worker. Read it through the ordinary delegation capability offered by the current session; this filename does not register a custom agent type.
 

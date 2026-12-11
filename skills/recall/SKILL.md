@@ -9,7 +9,7 @@ Rebuild the context needed to act, then stop gathering. A supplied checkpoint wi
 
 ## Scope
 
-Use the active workspace and named topic. State a reasonable time window for an unbounded 'recent' request. Do not broaden to unrelated projects, accounts, or conversations. For one identified prior session, use poteto-mode's **Session pickup** playbook.
+Use the active workspace and named topic. State a reasonable time window for an unbounded 'recent' request. Do not broaden to unrelated projects, accounts, or conversations. For one identified prior session, use brrr-mode's **Session pickup** playbook.
 
 Read only records the current environment exposes for this task or that the user explicitly supplied. Do not guess Codex transcript paths or assume all prior chats are accessible. If history is unavailable, continue from the current conversation, repository, and authorized connected sources, and identify the gap.
 

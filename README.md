@@ -1,6 +1,6 @@
 # clanker-goes-brrr
 
-A Codex-first adaptation of pstack and `poteto-mode`. The goal is to carry engineering work through implementation and verification, with small diffs and evidence that the requested behavior works.
+Codex-first engineering workflows, powered by `brrr-mode` and adapted from pstack. The goal is to carry engineering work through implementation and verification, with small diffs and evidence that the requested behavior works.
 
 This repository is the source bundle. Keep its `skills/`, `agents/`, and supporting files together. See [setup](docs/guide/01-setup.md) for skill discovery and [upstream sources](UPSTREAMS.md) for attribution and licenses.
 
@@ -9,12 +9,12 @@ This repository is the source bundle. Keep its `skills/`, `agents/`, and support
 When the skills are available to Codex, invoke the entry point explicitly:
 
 ```text
-$poteto-mode the export drops its last row after a retry. reproduce it, fix the cause, and verify the saved fixture exports every row.
+$brrr-mode the export drops its last row after a retry. reproduce it, fix the cause, and verify the saved fixture exports every row.
 ```
 
-You can also give Codex the absolute path to this checkout's `skills/poteto-mode/SKILL.md` and ask it to read and use that file. Loading one file without the rest of the bundle loses its playbooks and sibling skills.
+You can also give Codex the absolute path to this checkout's `skills/brrr-mode/SKILL.md` and ask it to read and use that file. Loading one file without the rest of the bundle loses its playbooks and sibling skills.
 
-Use [`setup-pstack`](skills/setup-pstack/SKILL.md) to check the project's instructions, available tools, and verification path. It uses the active Codex model and capabilities. The [guide](docs/guide/README.md) walks through a complete task; [`poteto-help`](skills/poteto-help/SKILL.md) answers questions about which workflow fits.
+Use [`setup-pstack`](skills/setup-pstack/SKILL.md) to check the project's instructions, available tools, and verification path. It uses the active Codex model and capabilities. The [guide](docs/guide/README.md) walks through a complete task; [`brrr-help`](skills/brrr-help/SKILL.md) answers questions about which workflow fits.
 
 ## What the Codex port optimizes
 
@@ -38,13 +38,13 @@ These are workflow risks the port is designed to reduce. They are not claims tha
 4. Check the real result and fix what the evidence disproves.
 5. Report what changed, what passed, and any remaining gap. Carry out requested delivery within the authorization already given.
 
-[`poteto-mode`](skills/poteto-mode/SKILL.md) owns this loop. It loads a playbook for the task and uses supporting skills when they earn their cost.
+[`brrr-mode`](skills/brrr-mode/SKILL.md) owns this loop. It loads a playbook for the task and uses supporting skills when they earn their cost.
 
 ## Useful entry points
 
 | Need | Skill |
 |---|---|
-| Complete engineering work | [`poteto-mode`](skills/poteto-mode/SKILL.md) |
+| Complete engineering work | [`brrr-mode`](skills/brrr-mode/SKILL.md) |
 | Check the environment and verification path | [`setup-pstack`](skills/setup-pstack/SKILL.md) |
 | Understand behavior, history, or a design | [`how`](skills/how/SKILL.md), [`why`](skills/why/SKILL.md), [`teach`](skills/teach/SKILL.md) |
 | Recover supplied context | [`recall`](skills/recall/SKILL.md) |
@@ -61,24 +61,24 @@ These are workflow risks the port is designed to reduce. They are not claims tha
 | Keep a reviewable decision trail | [`show-me-your-work`](skills/show-me-your-work/SKILL.md) |
 | Improve recurring workflows | [`correct`](skills/correct/SKILL.md), [`reflect`](skills/reflect/SKILL.md), [`no-prose`](skills/no-prose/SKILL.md) |
 
-The full [skill directory](skills/) also contains focused writing, explanation, verification maintenance, and principle skills. [`poteto-help`](skills/poteto-help/SKILL.md) routes by the actual question.
+The full [skill directory](skills/) also contains focused writing, explanation, verification maintenance, and principle skills. [`brrr-help`](skills/brrr-help/SKILL.md) routes by the actual question.
 
 ## Playbooks
 
 | Task | Playbook |
 |---|---|
-| Find facts or explain a cause | [Investigation](skills/poteto-mode/playbooks/investigation.md) |
-| Repair broken behavior | [Bug fix](skills/poteto-mode/playbooks/bug-fix.md) |
-| Add behavior or change structure | [Feature](skills/poteto-mode/playbooks/feature.md), [Refactoring](skills/poteto-mode/playbooks/refactoring.md) |
-| Improve a measurement | [Perf issue](skills/poteto-mode/playbooks/perf-issue.md), [Hillclimb](skills/poteto-mode/playbooks/hillclimb.md) |
-| Diagnose a process or profile | [Runtime forensics](skills/poteto-mode/playbooks/runtime-forensics.md), [Trace forensics](skills/poteto-mode/playbooks/trace-forensics.md) |
-| Resolve an empirical design question | [Prototype](skills/poteto-mode/playbooks/prototype.md), [Visual parity](skills/poteto-mode/playbooks/visual-parity.md) |
-| Author or evaluate a skill | [Authoring a skill](skills/poteto-mode/playbooks/authoring-a-skill.md), [Eval](skills/poteto-mode/playbooks/eval.md) |
-| Prepare or track a PR | [Opening a PR](skills/poteto-mode/playbooks/opening-a-pr.md), [Babysit](skills/poteto-mode/playbooks/babysit.md) |
-| Carry out authorized delivery | [Shipping](skills/poteto-mode/playbooks/shipping.md), [Autopilot-full](skills/poteto-mode/playbooks/autopilot-full.md) |
-| Prepare a queue for later review | [Autopilot-stack](skills/poteto-mode/playbooks/autopilot-stack.md) |
-| Sustain or hand off work | [Autonomous run](skills/poteto-mode/playbooks/autonomous-run.md), [Session pickup](skills/poteto-mode/playbooks/session-pickup.md), [Pause safely](skills/poteto-mode/playbooks/pause-safely.md) |
-| Plan phased work or reclaim worktrees | [Multi-phase plan](skills/poteto-mode/playbooks/multi-phase-plan.md), [Worktree cleanup](skills/poteto-mode/playbooks/worktree-cleanup.md) |
+| Find facts or explain a cause | [Investigation](skills/brrr-mode/playbooks/investigation.md) |
+| Repair broken behavior | [Bug fix](skills/brrr-mode/playbooks/bug-fix.md) |
+| Add behavior or change structure | [Feature](skills/brrr-mode/playbooks/feature.md), [Refactoring](skills/brrr-mode/playbooks/refactoring.md) |
+| Improve a measurement | [Perf issue](skills/brrr-mode/playbooks/perf-issue.md), [Hillclimb](skills/brrr-mode/playbooks/hillclimb.md) |
+| Diagnose a process or profile | [Runtime forensics](skills/brrr-mode/playbooks/runtime-forensics.md), [Trace forensics](skills/brrr-mode/playbooks/trace-forensics.md) |
+| Resolve an empirical design question | [Prototype](skills/brrr-mode/playbooks/prototype.md), [Visual parity](skills/brrr-mode/playbooks/visual-parity.md) |
+| Author or evaluate a skill | [Authoring a skill](skills/brrr-mode/playbooks/authoring-a-skill.md), [Eval](skills/brrr-mode/playbooks/eval.md) |
+| Prepare or track a PR | [Opening a PR](skills/brrr-mode/playbooks/opening-a-pr.md), [Babysit](skills/brrr-mode/playbooks/babysit.md) |
+| Carry out authorized delivery | [Shipping](skills/brrr-mode/playbooks/shipping.md), [Autopilot-full](skills/brrr-mode/playbooks/autopilot-full.md) |
+| Prepare a queue for later review | [Autopilot-stack](skills/brrr-mode/playbooks/autopilot-stack.md) |
+| Sustain or hand off work | [Autonomous run](skills/brrr-mode/playbooks/autonomous-run.md), [Session pickup](skills/brrr-mode/playbooks/session-pickup.md), [Pause safely](skills/brrr-mode/playbooks/pause-safely.md) |
+| Plan phased work or reclaim worktrees | [Multi-phase plan](skills/brrr-mode/playbooks/multi-phase-plan.md), [Worktree cleanup](skills/brrr-mode/playbooks/worktree-cleanup.md) |
 
 ## Delegation
 

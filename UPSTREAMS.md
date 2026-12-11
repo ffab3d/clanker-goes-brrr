@@ -5,7 +5,7 @@
 
 ## Adaptation in this repository
 
-`ffab3d/clanker-goes-brrr` adapts that source for Codex. The fork retains the engineering workflows, principles, supporting tools, and provenance while replacing harness-specific invocation, delegation, setup, and persistence instructions.
+`ffab3d/clanker-goes-brrr` adapts that source for Codex. The upstream `poteto-mode` is named `brrr-mode` in this fork, with `brrr-help` and `brrr-agent` as its companion help skill and delegate brief. The fork retains the engineering workflows, principles, supporting tools, and provenance while replacing harness-specific invocation, delegation, setup, and persistence instructions.
 
 Installation guides and adapters for other harnesses, vendor-specific model rosters, the original harness manifest, and the unrelated automation pack are outside this fork's scope. The guide and entry points describe this fork's behavior. They do not claim that upstream remains byte-for-byte identical or that this repository is authored by the upstream maintainers.
 
