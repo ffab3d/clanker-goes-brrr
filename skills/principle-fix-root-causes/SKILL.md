@@ -1,14 +1,15 @@
 ---
 name: principle-fix-root-causes
-description: "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate."
-disable-model-invocation: true
+description: "Apply when debugging. Trace the symptom to the first violated contract, inspect the state that produced it, and distinguish a causal repair from necessary containment."
 ---
 
 # Fix Root Causes
 
-Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+The root cause is the first place the system made a wrong decision or failed to handle a state its contract allows. Repair there rather than only changing the place where the failure surfaced.
 
-- Reproduce first. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
-- Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
-- Fix the pattern, not the instance. Find every place with the same fault.
-- If the deciding fact took a deep dig, propose the cheap, always-on signal that would have shown it at first look.
+- **Establish the symptom.** Reproduce the smallest observable failure when practical, or use the available logs and recorded state. Starting with the bad value, ask which operation produced it and why until the violated contract is clear. When inference stalls, instrument the path and read its actual state.
+- **Classify the triggering state.** If it is legitimate, handle it where the contract requires. If it should not exist, find its producer. Guards, retries, swallowed errors, clamped values, and discarded state can conceal the cause by making the symptom disappear. They can also be necessary containment; keep that protection while assessing whether the underlying fault is repaired.
+- **Repair the shared cause.** Search relevant callers and analogous paths for the same faulty decision. Fix the occurrences needed for a correct, compatible result, including a shared abstraction when it owns the fault. Report independent instances outside the requested scope instead of starting an unrelated repository-wide cleanup.
+- **Expose the deciding fact.** If diagnosis depended on information that operators repeatedly lack, consider the cheapest useful signal: an error category, correlation ID, state transition, or counter. Temporary instrumentation can answer this investigation; permanent diagnostics should address a concrete future need.
+
+State uncertainty when the cause remains unproven, and distinguish a mitigation from a causal fix.

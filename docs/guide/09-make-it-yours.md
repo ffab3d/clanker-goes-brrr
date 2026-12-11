@@ -1,110 +1,70 @@
 # Make it yours
 
-poteto-mode is one person's style. The playbooks, routing, and model roles underneath it work just as well with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, pruning agent-facing prose, authoring a focused skill, and testing a skill change before you trust it.
+Start from the existing prompt and observed results. Treat redundant broad instructions as candidates for removal, one change at a time. Preserve application contracts, the user's requirements, and specialist methods that serve the task. Keep detail in the relevant skill instead of loading it into every prompt. The [runtime contract](../codex-runtime.md#prompt-calibration) records the prompting guidance and the limits of this adaptation.
 
-Start smaller than you think. You don't need many skills on day one, or even this whole plugin. Prompt plainly, watch where agents fail, and add a skill or a check when the same failure shows up twice.
-
-## Generate your own mode with `/automate-me`
+## Draft a personal mode
 
 ```text
-/automate-me
+$automate-me use the examples I supplied to update my working-style skill.
 ```
 
-You don't describe your style, because [`/automate-me`](../../skills/automate-me/SKILL.md) reads it out of your history. It mines your recent transcripts in the active workspace for repeated preferences, in how you like replies, delegation, verification, code, prose, and process, then asks you which patterns are really you. It drafts `.cursor/skills/<your-name>-mode/SKILL.md` through Cursor's built-in `create-skill` flow, runs the draft through [`/unslop`](../../skills/unslop/SKILL.md), and opens a PR from a worktree so you review it like any other change.
+[`automate-me`](../../skills/automate-me/SKILL.md) can infer patterns from the current conversation and explicitly available history. It should separate an enduring preference from a one-off instruction. Missing history is a limit to describe, not a reason to search unrelated chats.
 
-Run it again whenever your habits drift:
+For repository skills, use the project's `.agents/skills` convention and preserve an existing skill's location. Personal skill installation depends on the Codex surface and its supported workflow. A source change in this repository is separate from changing someone's installed copy.
+
+## Capture lessons from one session
 
 ```text
-/automate-me update my mode skill with everything since its last edit
+$reflect capture what made this task slow and propose the smallest useful skill change.
 ```
 
-Update mode mines only the history since the skill last changed. It keeps rules you haven't contradicted, revises the ones with new evidence, and adds sections only for new patterns.
+[`reflect`](../../skills/reflect/SKILL.md) keeps lessons that would alter future behavior. A proposal request produces a proposal. An explicit request to apply a scoped improvement already authorizes that edit; the skill should not add another approval ritual.
 
-## Capture a session's lessons with `/reflect`
-
-Right after a task that taught you something, run:
+## Fix recurring mistakes in structure
 
 ```text
-/reflect that took way too long. capture what we learned so the next run doesn't repeat it.
+$correct agents keep adding config flags without registering them in the schema.
 ```
 
-[`/reflect`](../../skills/reflect/SKILL.md) reads the transcript, keeps only lessons that would change a future agent's work, and sorts the proposals into `Accepted`, `Rejected`, and `Backlog`. It waits for your approval before any skill changes. Approve a proposal only if it would change a future decision. One weird session is an anecdote, not a rule.
+[`correct`](../../skills/correct/SKILL.md) looks for recurring evidence and chooses the strongest proportionate fix: an ownership or data-model change, a type boundary, a lint, or a behavior test. Use prose for judgment that cannot be enforced mechanically.
 
-## Fix the environment with `/correct`
+For each recurring mistake, compare the available enforcement levels:
 
-When you correct agents for the same mistake again and again, the fix belongs in the repo, not in your next prompt. Rank the options by how well they hold:
+1. Change ownership or the data structure so the mistake cannot be expressed.
+2. Reject it at a type boundary or with a lint/check whose error explains the fix.
+3. Catch the observable failure with a behavior test.
+4. Keep a written rule where the decision requires context or judgment.
 
-1. Make the mistake impossible with architecture or a better data structure.
-2. Block it with types, or with a lint or CI check whose error names the fix.
-3. Catch it with a test.
-4. Write it down as a doc or agent rule. Nothing fails when an agent skips a rule, so this comes last.
+Group related incidents, cite the examples, and show that a new check catches a real prior mistake. Record what enforces each rule and why a stronger intervention would be inappropriate. This makes the fix reviewable without assuming every correction deserves a new lint or architectural rewrite.
 
-Human review isn't on the list. A reviewer who must catch the same mistake on every PR is the problem this fixes. [`/correct`](../../skills/correct/SKILL.md) does the work:
+[`no-prose`](../../skills/no-prose/SKILL.md) approaches the same problem from existing instructions. Inventory the claims, separate enforceable rules from judgment, and prove that a proposed replacement actually covers the rule before deleting it. For remaining behavioral guidance, compare existing, reduced, and removed variants on the tasks that use it, with a declared decision rule and independent scoring. Keep useful or uncertain guidance when the comparison is unavailable or inconclusive. A trivial wording fix does not require an expensive trial, but a large deletion is not a trivial wording fix.
+
+## Write to a specialist standard
 
 ```text
-/correct agents keep calling the database client directly instead of going through the repository layer
+$technical-writing review this setup guide. keep it a task-oriented how-to, check the prerequisites and success signals, and remove ambiguous instructions.
 ```
 
-It reads recent commits, reverts, review comments, and comments that explain workarounds, then groups the mistakes into classes. A class counts once it has happened twice. It fixes the most frequent classes one commit each, at the highest level that works, and proves each new check fails on a real past mistake. It also keeps a table in the agent instruction file that pairs each rule with what enforces it, so a rule that nothing enforces shows up as a repeat. The reply lists each class with its evidence, the level chosen, and why a higher level didn't work.
+The skill retains Diátaxis document purposes, Google developer style, STE instruction clarity, and Global English ambiguity checks. Use [unslop](../../skills/unslop/SKILL.md) when the task is to remove concrete prose patterns such as stock transitions, vague attributions, or repeated conclusions. These are detailed specialist tools; the model's default writing ability is not a reason to discard their criteria.
 
-Run it with no argument and it finds the classes from history on its own. `/reflect` and `/correct` split the work. `/reflect` improves skills from one session. `/correct` changes the repo so a mistake class can't come back. Pair it with `/architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
-
-## Prune agent-facing prose with `/no-prose`
+## Author and test a focused skill
 
 ```text
-/no-prose
+$brrr-mode write a skill for verifying database migrations in this repository.
 ```
 
-[`/no-prose`](../../skills/no-prose/SKILL.md) audits unstructured agent-facing markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs), encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation following the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) and deletes any text that misses the pre-registered prune bar.
+The [Authoring a skill playbook](../../skills/brrr-mode/playbooks/authoring-a-skill.md) uses the available authoring guidance, validates the skill's structure and resource paths, and exercises executable helpers. Keep the entry point short and put detailed procedures in linked resources.
 
-`/correct` and `/no-prose` split the work. `/correct` starts from recurring agent mistakes and encodes fixes. `/no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+Two specialized generators already exist: [`create-verification-skill`](../../skills/create-verification-skill/SKILL.md) for app behavior and [`create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) for a property checked by a suitable verifier. Their maintenance skills keep the instructions aligned with code changes.
 
-## Author a focused skill
+For a substantial behavioral revision, use the [Eval playbook](../../skills/brrr-mode/playbooks/eval.md) on the same representative tasks at the model and reasoning settings used in production. This fork's intended targets are GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra. Use the [shared and model-specific cases](../../skills/brrr-mode/references/model-tuning.md#compare-changes-where-they-will-run) for the coverage being claimed: common completion and format checks, concrete multi-unit work for Luna, visual or audience-specific work for Terra, and flexible methods under lean constraints for Astra.
 
-When you already know the workflow you want to capture:
+Record the actual model, settings, tools, relevant context, and acceptance checks; hold them fixed within each before/after comparison. Keep examples and expected outputs needed by the application, while withholding grading material and your proposed diagnosis from independent workers. A comparison on one target does not establish behavior on the other two. Preserve the configured model unless a supported comparison was authorized, and mark unavailable targets as not run.
 
-```text
-/poteto-mode write a skill for verifying database migrations in this repo
-```
+Check both the requested result and the application contracts. Judge observed artifacts and evidence rather than claims of instruction-following. If the production configuration is unavailable, state that limitation; source review or a smoke check cannot establish the change's production effect. Use enough trials to resolve the decision, without turning a routine wording edit into a benchmark.
 
-Writing a skill matches the [Authoring or modifying a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md), which routes through Cursor's built-in `create-skill`, validates the frontmatter and links, and ships the result through the Opening a PR playbook. Agent-facing prose has a higher bar than human prose, because an unhelpful sentence becomes an instruction some future agent follows. Let the playbook hold that bar rather than writing a `SKILL.md` freehand.
+## Keep the change reviewable
 
-Two special cases have their own generators. A skill that must drive your app and prove behavior is a verification skill, so use [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) and [`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md) instead. A skill that checks a property of your code with a model checker, a proof, or another verifier is a formal verification skill, so use [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) and [`/maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md). [Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) covers both kinds.
+Keep a workflow correction separate from unrelated product changes. Explain the behavior it should improve, what was exercised, and the limits of that evidence. Use [`technical-writing`](../../skills/technical-writing/SKILL.md) when the explanation itself needs attention.
 
-## Write docs to a standard with `/technical-writing`
-
-Skills aren't the only prose you ship. For docs, RFCs, readmes, PR descriptions, and commit messages:
-
-```text
-/technical-writing review the readme changes
-```
-
-[`/technical-writing`](../../skills/technical-writing/SKILL.md) applies a layered standard. Its goal is prose that a tired engineer understands on the first read. It picks the document's mode first (tutorial, how-to, reference, or explanation), then works sentence by sentence: who does what, one thought per sentence, nothing readable two ways. Use it to review what you or an agent just wrote, or name it up front when you ask for a doc.
-
-## Test a skill change blind
-
-A skill edit affects every future session, so test it like the experiment it is. The same goes for adopting someone else's skill. Check that it makes the agent better on your work before you keep it.
-
-```text
-/poteto-mode run the eval playbook on this skill change. same task for both variants, candidates stay blind.
-```
-
-When a skill keeps missing and you know what it should do, change and test it in one task:
-
-```text
-/poteto-mode update the review skill so it flags missing migrations, and eval the change.
-```
-
-Asking for the eval up front keeps the edit honest. A fix written from one bad session tends to overfit that session, and over many edits the skill drifts. The eval catches the drift before it ships.
-
-The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) is built around one failure mode, the observer effect. An agent that knows it's being evaluated behaves differently. So candidate agents get an organic-looking task in sanitized directories, never the words "eval" or "candidate", and never each other's existence. One judge scores all outputs under neutral labels, and chain-following gets graded from which files each candidate actually read, not from what it claims.
-
-Read every output yourself before accepting the verdict. If you disagree with the judge, suspect the rubric before you suspect your judgment.
-
-## Build a bot UI with `/make-bot-ui`
-
-One situational skill is for Grok Bot users. [`/make-bot-ui`](../../skills/make-bot-ui/SKILL.md) builds a small page whose buttons wake a bot over a webhook routine. For example, you could swipe through a review queue and have each swipe ask the bot to act on that item. A server on your machine holds the webhook's sender key, so the key never reaches the browser or the chat. The skill also covers exposing the page on Tailscale.
-
-**Pitfall:** don't edit a skill mid-task because it's misbehaving. Fix it in its own PR and keep the task moving. A skill edit that ships tangled into feature work is invisible to review and impossible to evaluate.
-
-Next: [Recipes and pitfalls](./10-recipes-and-pitfalls.md).
+Next: [Recipes and pitfalls](10-recipes-and-pitfalls.md).

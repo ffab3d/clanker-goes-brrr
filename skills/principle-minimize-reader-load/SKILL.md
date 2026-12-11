@@ -1,15 +1,15 @@
 ---
 name: principle-minimize-reader-load
-description: "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope."
-disable-model-invocation: true
+description: "Apply when reviewing or shaping code that is hard to trace. Examine layers between question and answer, and hidden or mutable state the reader must hold in mind."
 ---
 
 # Minimize Reader Load
 
-Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both.
+Reader load has two axes: layers to trace between a question and its answer, and hidden or mutable state to hold in mind. Reducing one can worsen the other, so inspect the actual path and state ownership together.
 
-- Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
-- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
-- Name an invariant once at the boundary, not in every consumer.
+- **Collapse empty layers.** A one-caller wrapper, adapter with one implementation, or pass-through method is a candidate when it only forwards and forces another jump. Keep it when it supplies a useful domain name, contract, dependency boundary, or test seam. Caller count is a clue, not proof.
+- **Shrink mutable scope.** Prefer a returned value to an unnecessary mutation, a local to an unnecessary field, and instance ownership to module or global state when the lifetime permits. Keep updates near the code that owns them. Preserve caches and lifecycle state that serve a real contract.
+- **Derive instead of synchronizing.** If two values must always move together, calculate one from the authoritative value when practical. An independently updated copy makes the reader track an extra invariant.
+- **Name the invariant once.** Give it a clear owner or representation, then make its consumers readable without rediscovering the same rule. Follow the repository's naming and abstraction conventions.
 
-The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
+Ask a reader to trace "where does X come from?" and "what can change X?" through the affected code. If the answer requires unrelated jumps or hidden history, address that specific layer or state relationship within the requested scope.

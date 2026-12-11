@@ -1,32 +1,38 @@
 ---
 name: correct
-description: "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for /correct."
-disable-model-invocation: true
+description: "Find recurring repository mistakes and prevent them through architecture, types, actionable lint or CI checks, behavior tests, and focused guidance. Prove prevention against a real violation, assess feedback on evidence, and stay in scope. Use for $correct or a recurring-error audit."
 ---
 
 # Correct
 
-The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
+Use the correction or repository scope the user supplied. Separate a requested preference or changed requirement from a claim about how the system works. Honor the requested outcome, and assess technical claims against the code, requirements, and observed behavior before adopting them.
 
-Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
+## Establish the problem
 
-## Find the mistake classes
+Read relevant supplied feedback, recent commits, reverts, review comments, tests, operational instructions, and comments explaining workarounds. Identify the actual failure and its cause. Group mistakes into classes: two supported occurrences establish recurrence, while a severe single failure can still justify prevention. Record the examples and prioritize by consequence and recurrence.
 
-First, read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
+If feedback is mistaken or evidence is incomplete, explain the specific disagreement or uncertainty. Do not change a correct implementation or encode a false rule merely to agree. A valid one-off correction can warrant a local fix without a new repository policy.
 
-## Fix each class at the highest level that works
+Design for a contributor who opens only the relevant files and copies the nearest example. A change that looks valid from that local view should be valid for the repository. Look for misleading examples, parallel sources of truth, and obsolete paths that make the mistake easy to repeat.
 
-1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
-2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
-3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
-4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
+## Fix each class at the highest useful level
 
-## Fix and prove
+Use this prevention ladder within the authorized scope. Prefer a structural fix when it removes the error class at a justified cost; a small one-off correction does not require redesigning the repository.
 
-Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
+1. **Architecture:** give each state one owner and each task one supported route. Hide internals so an invalid import fails. Replace hand-synchronized lists with one source of truth. Remove obsolete examples or dead paths that contributors would copy.
+2. **Types and interfaces:** make the invalid state or call unrepresentable when practical. Prefer a clear boundary or typed API to repeated defensive checks at every caller.
+3. **Lint or CI:** if bad code still compiles, use a check with an actionable diagnostic naming the file, type, or function to use instead. Reuse existing enforcement. When legacy violations are widespread, consider blocking new violations without requiring an unrelated wholesale migration.
+4. **Behavior tests:** verify the actual failure and its intended outcome. A test that still passes when the behavior breaks needs repair; a test that fails only because internals changed may be testing the wrong contract.
+5. **Guidance:** retain judgment, ownership, requirements, and rationale that enforcement cannot convey. A prose rule alone cannot prevent a contributor from skipping it; do not use another paragraph as a substitute for an available, justified check.
 
-## Keep the rule table
+Complete the authorized correction and affected verification. Explain why a higher level was unsuitable when a lower one is chosen. Keep unrelated prevention work as an explicit follow-up, and group fixes by error class so the resulting change remains reviewable.
 
-Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
+## Verify and record
 
-**Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
+Check the corrected behavior with the relevant existing verification. Prove a new enforcement check fails on a real past mistake or a faithful minimal reproduction and passes a legitimate case. Use the same command locally and in CI when CI enforcement is part of the task. Do not add tests solely to mirror a reversible wording or style change.
+
+For a recurring-error audit, maintain the repository's rule-to-enforcement record when one exists, or add a concise mapping where future contributors need it. Record the rule, the enforcing location or command, and any remaining judgment. Remove obsolete instructions once the invalid state is genuinely impossible; keep a discovery pointer or rationale when still useful. Do not treat a new user correction as permission to install unrelated global policy.
+
+An exception should name its scope and reason and follow the project's owner, approval, and expiry requirements. Do not invent a mandatory approval step that the repository does not require. Stop additional checks once the meaningful recurrence risk is covered.
+
+**Reply:** each supported class and its evidence, the correction and prevention level, why a higher level was unsuitable, the failing/passing verification, and any unresolved or unadopted feedback. Follow the user's output contract when it specifies another form.

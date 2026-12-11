@@ -1,12 +1,11 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
-disable-model-invocation: true
+description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for $show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
 ---
 
 # Show me your work
 
-Keep one canonical log.
+Keep one canonical log for a long or unattended task. Use it to preserve decisions across compaction or handoff, not to narrate every tool call. Update the task checkpoint with its path and the next unfinished action; a log is evidence, not a substitute for finishing the work.
 
 ## The format
 
@@ -33,7 +32,9 @@ ts	phase	decision	why	evidence	result
 
 ## Logging a row
 
-Write each entry the way you'd tell a teammate what you did. Plain words, concrete actions, no AI speak or abstract jargon (the **unslop** skill applies to log text too).
+Record the concrete action, decision, and evidence needed by the reviewer. Follow the log's required format; use **unslop** only when wording obscures that information.
+
+Write each row as you would tell a teammate what you did. Name the action and why it changed the work; avoid abstract labels that force the reviewer to reconstruct the decision.
 
 Use the helper `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps `ts`, writes the header on first use, strips stray tabs/newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
 
@@ -52,9 +53,9 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 - Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
 - Prefer evidence produced by committed scripts over hand-made one-offs (the **encode-lessons-in-structure** principle skill).
 
-## Audit the log against the transcript
+## Audit the log against observed work
 
-At the end of the run, before handing back, check the log told the truth. Read this run's transcript from the active workspace's session directory: in Cursor, the `agent-transcripts/` directory the system prompt names. In Claude Code, `~/.claude/projects/<slug>/` (the workspace path with every character that isn't a letter or digit turned into "-"). In Pi, `~/.pi/agent/sessions/--<slug>--/`. In Codex, the `~/.codex/sessions/` file whose first line has `payload.cwd` equal to the workspace path. Don't glob across every project's directory. That reads unrelated private chats. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
+Before handing back, compare this run's rows with actual tool results and the referenced files, commits, or remote state. Use an exact session transcript only if this environment exposes it for the task; never guess a transcript location or inspect unrelated chats. Missing history limits the audit and must be stated. Each stretch of this run's rows begins at its `start` row, or at the first row if it created the log, and ends at the next `start` row of another run:
 
 - Check that every row maps to a real decision or action.
 - Check that each row's evidence resolves and shows what the row claims.
@@ -62,16 +63,20 @@ At the end of the run, before handing back, check the log told the truth. Read t
 
 Correct the log, not the story. The audit never edits or removes a row, even an invented one. When a row records neither a real decision nor a real action, or its claim or evidence is wrong, add a row that supersedes it with what actually happened and a pointer that resolves. This audit does not check rows outside this run's stretches. If this run's own work shows one of them is wrong, supersede it like any wrong call.
 
-## Cross-model review of the trail
+## Review the trail when the risk warrants it
 
-Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
+For a substantial or unattended run, use a fresh read-only Codex reviewer when delegation is available. Inherit the session model and give the reviewer the log, available evidence, and exact scope. Ask it to flag unsupported completion claims, missing verification, or decisions whose risk is not acknowledged. It need not repeat the implementation or re-run every successful check.
 
-- Decisions logged with weak or absent evidence.
-- Verification steps skipped or claimed without proof in the transcript.
-- Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
-- Gaps the user would otherwise miss on a casual skim.
+Check specifically for:
 
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+- Decisions with weak, missing, or contradictory evidence.
+- Verification skipped or claimed without an observed result.
+- Premature decisions, scope creep, or a symptom patch that leaves the failure active.
+- Gaps a reviewer would miss on a casual skim, including a failed approach that shaped the result but never reached the log.
+
+If no independent reviewer ran, state that fact. Never invent a reviewer, a model name, or a passing audit. A short run with an obvious trail can be audited directly.
+
+Unless the user's output contract calls for another form, end the trail report with **Attention**: identify whether an independent reviewer ran, then give each unresolved flag with the relevant row or evidence pointer. Include the reviewer's configured model only when known and useful. "No flags" is a valid result only after the actual review; missing evidence remains a limitation.
 
 ## Reviewing the trail
 
