@@ -69,14 +69,20 @@ export function renderStatusTable(rows: T.NonEmpty<T.PrSnapshot>): string {
   }
   return `${lines.join("\n")}\n`;
 }
+function sanitizeText(value: string): string {
+  return value
+    .replace(/\x1b\[[0-9;]*[a-zA-Z]/g, "")
+    .replace(/[\x00-\x1f\x7f-\x9f]/g, "");
+}
 function threadLine(thread: T.ReviewThread): string {
   const comment = thread.firstComment;
+  const bodyLine = (comment?.body ?? "").split(/\r?\n/, 1)[0] ?? "";
   return [
     thread.id,
-    comment?.path ?? "None",
+    sanitizeText(comment?.path ?? "None"),
     comment?.line ?? "None",
-    comment?.authorLogin ?? "None",
-    (comment?.body ?? "").split(/\r?\n/, 1)[0]?.slice(0, 180) ?? "",
+    sanitizeText(comment?.authorLogin ?? "None"),
+    sanitizeText(bodyLine).slice(0, 180),
   ].join(" ");
 }
 type StatusQueryBlocker = {
