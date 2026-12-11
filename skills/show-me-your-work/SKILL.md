@@ -34,6 +34,8 @@ ts	phase	decision	why	evidence	result
 
 Record the concrete action, decision, and evidence needed by the reviewer. Follow the log's required format; use **unslop** only when wording obscures that information.
 
+Write each row as you would tell a teammate what you did. Name the action and why it changed the work; avoid abstract labels that force the reviewer to reconstruct the decision.
+
 Use the helper `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps `ts`, writes the header on first use, strips stray tabs/newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
 
 Log decision points and checkpoints, not every action: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration. Skip the trivial and self-evident.
@@ -65,7 +67,16 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 For a substantial or unattended run, use a fresh read-only Codex reviewer when delegation is available. Inherit the session model and give the reviewer the log, available evidence, and exact scope. Ask it to flag unsupported completion claims, missing verification, or decisions whose risk is not acknowledged. It need not repeat the implementation or re-run every successful check.
 
-If no independent reviewer ran, state that fact. Never invent a reviewer, a model name, or a passing audit. In the final report, call out any unresolved flags with their evidence pointers. A short run with an obvious trail can be audited directly.
+Check specifically for:
+
+- Decisions with weak, missing, or contradictory evidence.
+- Verification skipped or claimed without an observed result.
+- Premature decisions, scope creep, or a symptom patch that leaves the failure active.
+- Gaps a reviewer would miss on a casual skim, including a failed approach that shaped the result but never reached the log.
+
+If no independent reviewer ran, state that fact. Never invent a reviewer, a model name, or a passing audit. A short run with an obvious trail can be audited directly.
+
+Unless the user's output contract calls for another form, end the trail report with **Attention**: identify whether an independent reviewer ran, then give each unresolved flag with the relevant row or evidence pointer. Include the reviewer's configured model only when known and useful. "No flags" is a valid result only after the actual review; missing evidence remains a limitation.
 
 ## Reviewing the trail
 

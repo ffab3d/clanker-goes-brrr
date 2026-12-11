@@ -19,6 +19,8 @@ This bundle is maintained for GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra. Keep
 
 Start with the existing prompt. Try removing redundant broad formatting, coding-style, or frontend rules one at a time. Preserve required conventions, designs, and output formats. Compare the same tasks at the model and reasoning settings actually used; do not assume one model's result transfers to the others.
 
+Keep the technical content of a selected specialist skill. Its examples, writing standards, review questions, and domain methods are part of what the user invokes. Move relevant detail out of the default prompt when appropriate; do not equate that with deleting it from the bundle.
+
 ## Load relevant context
 
 Use the current conversation, supplied checkpoint, repository instructions, and authorized project records. `recall` can help recover available context, but no skill should invent access to earlier conversations. Use `how` for mechanics and `why` for recorded intent when those facts affect the change.
@@ -26,6 +28,8 @@ Use the current conversation, supplied checkpoint, repository instructions, and 
 ## Plan only as far as needed
 
 Name the next verifiable steps. Test an empirical uncertainty with a small experiment. Compare alternatives when the decision is expensive to undo. A routine edit does not need multiple prototypes or a review panel.
+
+For UI alternatives, hold the content, viewport, and interaction state fixed and compare screenshots or recordings. For an API, start with a caller example or tutorial that exposes initialization, normal use, and error handling. For a performance choice, compare equivalent inputs and correctness before timing. These artifacts make a design review concrete.
 
 When the user asks for implementation, continue after planning. When they ask for a plan or an explicit review gate, stop at that deliverable.
 

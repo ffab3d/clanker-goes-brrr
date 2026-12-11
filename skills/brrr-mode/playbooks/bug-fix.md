@@ -1,12 +1,12 @@
 ### Bug fix
 
-Own the reproduced failure through the fix and its verification.
+Own the failure through a causal explanation, the smallest supported fix, and verification of the original scenario. A speculative guard that might help is a hypothesis, not proof of a fix.
 
-1. Inspect the affected path and reproduce the reported behavior with the available app, CLI, or test driver. Record the input, expected result, actual result, and artifact or command. If the surface is unavailable, identify the exact limitation and use the strongest relevant local evidence without calling it a full reproduction.
-2. Narrow the cause with small experiments. Use history through **why** when it can explain a regression. Add temporary instrumentation when needed; remove it after the evidence is captured. Change the hypothesis when evidence rejects it.
-3. Choose the smallest fix to the mechanism. Use **architect** for a genuinely unsettled interface. Delegate a bounded investigation or implementation slice when useful under the core Subagents contract.
-4. Add a regression test when it captures the failure cheaply and durably. Demonstrate failure before the fix when practical; the test need not be committed as a deliberately failing revision. Do not invent a test for a trivial wording change.
-5. Run the relevant checks and repeat the original scenario on the changed artifact. Fix failures caused by the change. A different surface or an inconclusive result remains a stated gap.
-6. Inspect the final diff for unrelated edits. Run **Opening a PR** when delivery includes a PR or updating an existing one; otherwise deliver the requested local change.
+1. Reproduce the reported behavior on the matching surface using an available app, CLI, service, or test driver. Record input, environment, expected result, actual result, and the artifact or command. If the trigger is intermittent, tighten conditions, synthesize the suspected trigger, or instrument it. If access prevents reproduction, identify the exact limitation and distinguish local evidence from a full reproduction.
+2. Trace the affected subsystem and form competing causal hypotheses. Use **why** for regression history when it can narrow the search. Choose each experiment to eliminate the largest remaining part of the hypothesis space: bisect revisions or inputs, disable one suspected source, or observe state at the relevant boundary. Instrument unclear state and read the actual output. Confirm the surviving mechanism before designing a broad fix.
+3. When evidence refutes a hypothesis, remove the changes it motivated. Preserve unrelated user work. Avoid accumulating retries, guards, or fallback paths whose benefit was never demonstrated.
+4. Plan the smallest correction to the mechanism. Use **architect** when an interface or ownership decision is genuinely unsettled. Delegate a bounded investigation or implementation slice when useful, with the repro and evidence included in the brief.
+5. Add a regression test when it captures the failure cheaply and durably. Show that it fails against the old behavior and passes with the fix. **tdd** supplies the failing-test-first cadence when appropriate; an expensive integration scenario need not become a new unit test, and history need not contain a deliberately failing commit.
+6. Repeat the original scenario on the changed artifact and run the relevant checks. A unit test on a different surface does not prove that the reported bug disappeared. Fix regressions caused by the change, inspect the final diff, and deliver through **Opening a PR** when requested.
 
-**Reply:** what failed, the cause, what changed, and the observed verification. Include concise evidence and remaining limits.
+**Reply:** what failed, the root mechanism, what changed, and failing-then-passing evidence from the original scenario. Include the relevant command/output excerpt or artifact, plus any remaining reproduction limit.

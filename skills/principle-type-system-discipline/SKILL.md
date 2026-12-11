@@ -1,15 +1,18 @@
 ---
 name: principle-type-system-discipline
-description: "Use when a type model or API permits a concrete invalid state, ambiguous value, or unhandled variant. Choose representations that enforce useful domain rules without unnecessary ceremony."
+description: "Apply when designing domain types or reviewing function signatures. Use types to reject invalid states, mixed-up semantic values, and missing variants; establish runtime guarantees at the boundary."
 ---
 
 # Type System Discipline
 
-Identify the domain rule the type should express and the existing contract it must preserve. Strengthen the model where the compiler can prevent a meaningful mistake without spreading unnecessary complexity to callers.
+Make the compiler reject mistakes that the domain already defines: an impossible state combination, an identifier used in place of another kind, or a variant a caller forgot to handle. Start by naming the invariant and the public contract it must preserve.
 
-- Consider a discriminated union when variants have different required data. Preserve optional fields when their independence is part of the domain, and handle unknown variants according to the compatibility contract.
-- Consider distinct or branded types when confusing values would cause a plausible error and their construction can establish the intended invariant. Semantic differences alone do not require a brand.
-- Validate runtime data where the needed guarantee is first established. Check what existing parsers, schemas, or trusted interfaces already guarantee; retain checks for invariants that types cannot express or preserve.
-- Derive from an authoritative schema when the types represent the same contract. Keep a separate domain interface when it intentionally isolates a different responsibility or a stable public API.
+- **Model valid combinations.** Use a discriminated union when variants require different data, such as loading, ready-with-result, and failed-with-error. Preserve independent optional fields when they are legitimate. For a closed union, use an exhaustiveness check so adding a variant exposes missing handlers; handle unknown external variants according to the compatibility contract.
+- **Distinguish semantic primitives.** IDs, units, and coordinates can share a primitive representation while accepting different operations. Use a distinct or branded type when accidental swaps are plausible, and establish its invariant at construction. A UUID-shaped ID does not prove that the entity exists or that access is authorized.
+- **Choose the simplest total contract.** An array operation that handles empty input needs no nonempty type. If code relies on `!`, an unchecked cast, or a "should never happen" throw, inspect the assumption: encode a real precondition in the input type or handle the missing case in the result. A stronger annotation does not protect an invariant from later mutation.
+- **Parse external data into the model.** JSON, RPC payloads, CLI arguments, config, and stored values need the guarantees their consumers rely on. Reuse trusted parsers and schemas; validate what their contracts leave unproven. Retain checks for changing state and rules that the type system cannot express.
+- **Derive from the authority.** Use generated or schema-derived types when they represent the same contract, avoiding parallel shapes that drift. Keep a separate domain interface when it intentionally isolates a different responsibility or stable public API.
+
+Strengthen the representation at the point that owns the rule. Avoid spreading brands or abstractions that add work for callers without preventing a meaningful mistake.
 
 For a TypeScript-specific modeling question, the [TypeScript skill](../typescript-best-practices/SKILL.md) contains related techniques.

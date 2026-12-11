@@ -1,6 +1,6 @@
 # Make it yours
 
-Start from the existing prompt and observed results. Remove redundant broad instructions one at a time before adding more steering. Preserve application contracts and the user's requirements, and keep a change when evidence shows that it helps the actual workload. The [runtime contract](../codex-runtime.md#prompt-calibration) records the prompting guidance behind this approach.
+Start from the existing prompt and observed results. Treat redundant broad instructions as candidates for removal, one change at a time. Preserve application contracts, the user's requirements, and specialist methods that serve the task. Keep detail in the relevant skill instead of loading it into every prompt. The [runtime contract](../codex-runtime.md#prompt-calibration) records the prompting guidance and the limits of this adaptation.
 
 ## Draft a personal mode
 
@@ -28,7 +28,24 @@ $correct agents keep adding config flags without registering them in the schema.
 
 [`correct`](../../skills/correct/SKILL.md) looks for recurring evidence and chooses the strongest proportionate fix: an ownership or data-model change, a type boundary, a lint, or a behavior test. Use prose for judgment that cannot be enforced mechanically.
 
-[`no-prose`](../../skills/no-prose/SKILL.md) approaches the same problem from existing instructions. Keep `AGENTS.md` concise, load task-specific details on demand, and remove rules that merely repeat what the code already enforces. Any evaluation should be sized to the uncertainty; a trivial wording fix does not require an expensive trial.
+For each recurring mistake, compare the available enforcement levels:
+
+1. Change ownership or the data structure so the mistake cannot be expressed.
+2. Reject it at a type boundary or with a lint/check whose error explains the fix.
+3. Catch the observable failure with a behavior test.
+4. Keep a written rule where the decision requires context or judgment.
+
+Group related incidents, cite the examples, and show that a new check catches a real prior mistake. Record what enforces each rule and why a stronger intervention would be inappropriate. This makes the fix reviewable without assuming every correction deserves a new lint or architectural rewrite.
+
+[`no-prose`](../../skills/no-prose/SKILL.md) approaches the same problem from existing instructions. Inventory the claims, separate enforceable rules from judgment, and prove that a proposed replacement actually covers the rule before deleting it. For remaining behavioral guidance, compare existing, reduced, and removed variants on the tasks that use it, with a declared decision rule and independent scoring. Keep useful or uncertain guidance when the comparison is unavailable or inconclusive. A trivial wording fix does not require an expensive trial, but a large deletion is not a trivial wording fix.
+
+## Write to a specialist standard
+
+```text
+$technical-writing review this setup guide. keep it a task-oriented how-to, check the prerequisites and success signals, and remove ambiguous instructions.
+```
+
+The skill retains Diátaxis document purposes, Google developer style, STE instruction clarity, and Global English ambiguity checks. Use [unslop](../../skills/unslop/SKILL.md) when the task is to remove concrete prose patterns such as stock transitions, vague attributions, or repeated conclusions. These are detailed specialist tools; the model's default writing ability is not a reason to discard their criteria.
 
 ## Author and test a focused skill
 

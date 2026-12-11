@@ -13,6 +13,12 @@ Open a PR when ready. If a required capability blocks you, record exactly what r
 
 This carries the goal, completion checks, work location, requested delivery, and blocked-state behavior. Existing authorization remains valid across the task. Saying that you are stepping away does not bypass sandbox rules, credential requirements, or an approval imposed by the runtime.
 
+## Make the unattended run inspectable
+
+Before relying on a new repeated workflow, observe a representative unit and confirm what counts as success. Give the worker access to the actual verification path, logs, or profiler needed for that judgment. Each stage should return evidence and be able to stop an invalid result from advancing: an unconfirmed report is not a reproduced bug, and an unverified patch is not a ready fix.
+
+Use the [decision-trail skill](../../skills/show-me-your-work/SKILL.md) for consequential choices. Record the decision, reason, evidence pointer, and result, including discarded approaches. A duration is a resource bound; the finish condition still needs an observable result. A repeated failure or plateau calls for a different hypothesis, not a quieter acceptance bar.
+
 ## Work in verifiable units
 
 For each meaningful unit, make the smallest justified change, run the relevant check, and record the result. If the chosen implementation creates an obstacle, change that approach within the task's scope. A real user constraint, policy boundary, or inaccessible dependency can block work; a replaceable implementation choice usually calls for another approach. Complete unaffected work and clarify before substituting a materially different outcome.
@@ -57,5 +63,11 @@ Separate worktrees isolate files, but shared ports, build caches, credentials, a
 ## Catch up afterward
 
 [`ketchup`](../../skills/ketchup/SKILL.md) summarizes current-session progress. [`show-me-your-work`](../../skills/show-me-your-work/SKILL.md) audits a decision trail. A useful report leads with the outcome, then the evidence, remaining work, and any decision that really needs you.
+
+```text
+$show-me-your-work audit the migration run. identify the decisions with weak evidence, reverted approaches, and anything that still needs my attention.
+```
+
+Read the flagged decisions and their evidence first. Check that the recorded successful revision is still the branch being delivered, and that failures were resolved rather than hidden by changing the measurement. The checkpoint tells the next session where to resume; the decision trail helps a reviewer assess how the run got there.
 
 Next: [Use the principles](08-principles.md).

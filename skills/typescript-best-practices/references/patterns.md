@@ -334,3 +334,19 @@ openFile({
 ```
 
 Consider allocation costs when measurements or the application's constraints make them relevant. Argument style alone does not justify a performance refactor.
+
+## Runtime integration checks
+
+Types describe the contract but do not establish framework timing, cleanup, or external effects. For a change that depends on those properties, exercise the real primitive at the relevant boundary:
+
+- A disposal change should demonstrate that the resource or subscription is released, using the framework's existing cleanup or leak checks where available.
+- A scheduling change should run the affected callback, queue, or lifecycle, with controlled inputs and observable results. A mocked scheduler cannot establish the scheduler's actual ordering.
+- A UI change whose correctness depends on focus, layout, or interaction should be tried in the running build at the affected path.
+
+Use test doubles to control unavailable services or error scenarios when useful, while keeping the behavior being proved real. Reuse the repository's test harness and choose checks for the changed contract; these examples do not require broad new infrastructure for a local type edit.
+
+## Structured diagnostics
+
+When adding diagnostics for an operational failure, use the existing logging interface and include the fields that connect the symptom to its cause: a request or job ID, the relevant state or operation, and an error category. Keep those fields useful for filtering and correlation rather than hiding all context in an interpolated sentence.
+
+An intentional command-line result is part of the program's output contract. Preserve it separately from diagnostics, and follow the repository's handling of private values and error details. This is a technique for a concrete observability need, not a requirement to add a logging dependency or replace every console call.

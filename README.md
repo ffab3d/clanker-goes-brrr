@@ -44,6 +44,8 @@ Use [`setup-pstack`](skills/setup-pstack/SKILL.md) to check the project's instru
 
 Use these controls for observed workflow gaps. Start with the existing prompt and model defaults, remove redundant broad instructions one at a time, and retain the conventions, design requirements, and output formats the application relies on. Compare changes on representative tasks at production reasoning settings. [Codex runtime guidance](docs/codex-runtime.md) records the GPT-6.3 and family guidance reviewed for this approach and its evidence limits.
 
+Keep the specialist skills detailed. Their writing standards, engineering methods, examples, and checklists are available when the task needs them; they are not all loaded into the default prompt. Model tuning changes how Codex uses this expertise, and does not by itself justify deleting it.
+
 ## The work loop
 
 1. Read the applicable repository instructions and establish the requested outcome.
@@ -72,6 +74,7 @@ Use these controls for observed workflow gaps. Start with the existing prompt an
 | Check a property beyond example tests | [`create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md), [`statechart`](skills/statechart/SKILL.md) |
 | Validate a measured number | [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) |
 | Clean code and prose | [`deslop`](skills/deslop/SKILL.md), [`no-comments`](skills/no-comments/SKILL.md), [`unslop`](skills/unslop/SKILL.md) |
+| Write a tutorial, procedure, reference, or explanation | [`technical-writing`](skills/technical-writing/SKILL.md) |
 | Keep a reviewable decision trail | [`show-me-your-work`](skills/show-me-your-work/SKILL.md) |
 | Improve recurring workflows | [`correct`](skills/correct/SKILL.md), [`reflect`](skills/reflect/SKILL.md), [`no-prose`](skills/no-prose/SKILL.md) |
 

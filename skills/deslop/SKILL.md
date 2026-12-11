@@ -12,6 +12,7 @@ Check the scoped diff against its actual base branch, including relevant uncommi
 - Extra comments that are unnecessary or inconsistent with local style
 - Defensive checks or try/catch blocks that are abnormal for trusted code paths
 - Casts to `any` used only to bypass type issues
+- Deeply nested control flow where a guard clause or early return would make the normal path clearer without changing behavior
 - Structure that obscures the behavior compared with the surrounding code
 - Other patterns inconsistent with the file and surrounding codebase
 

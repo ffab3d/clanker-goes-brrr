@@ -1,15 +1,15 @@
 ---
 name: principle-experience-first
-description: "Use when evaluating a concrete product or UX tradeoff. Assess the intended user's workflow while preserving the requested outcome, accessibility, and existing contracts."
+description: "Apply to product, UX, and feature-scope tradeoffs. Design around the user's core workflow, resolve interaction uncertainty with prototypes, and attend to the details that make the experience work."
 ---
 
 # Experience First
 
-Evaluate the result from the perspective of whoever uses it: an end user, a library consumer, or a colleague maintaining the system. Start with the requested outcome and the constraints of that audience.
+Make the intended user's experience the target. An implementation shortcut that makes their task harder is a cost to account for, even when it makes the code easier to ship.
 
-- Examine the parts of the workflow affected by the change, including understandable feedback, error recovery, accessibility, and compatibility where relevant.
-- Simplify controls or prioritize features when the task allows those choices. Preserve explicit requirements; explain a material tradeoff when constraints prevent satisfying them together.
-- Use a prototype when it can resolve a specific design uncertainty more cheaply than changing the working implementation. Choose the fidelity needed for that decision.
-- Weigh implementation and maintenance costs alongside user benefit. A useful existing convention or API contract may matter more than local polish.
+- **Tighten the core loop.** Identify the action the user repeats and the result they need. Each control, feature, or option should help that workflow or stay out of its way. Look for unnecessary decisions, hidden state, and repeated effort.
+- **Polish the complete path.** Attend to alignment, spacing, transitions, response timing, feedback, empty and loading states, error recovery, and accessibility where the change touches them. A polished happy path alone does not make the feature usable.
+- **Prototype uncertain interactions.** When the choice depends on feel, a small interactive or throwaway HTML prototype can reveal more than a prose argument. Use it to answer the specific question before an expensive implementation commitment.
+- **Prioritize quality within the actual scope.** When feature selection is open, a smaller coherent experience can be better than many rough controls. Preserve every explicit requirement; do not silently drop requested functionality to achieve polish. Explain material tradeoffs when constraints cannot all be met.
 
-Explain significant choices in terms of their effect on the user's task.
+The user may be an end user, a library consumer, or the colleague maintaining the code. Weigh their workflow, compatibility, and maintenance costs together, and explain significant choices from their perspective. Foundations determine the sequence of work; the experience determines what that work should achieve.

@@ -13,6 +13,19 @@ Build a verifiable unit, check it, then continue. Keep the original finish condi
 
 The matching [playbook](../../skills/brrr-mode/playbooks/) supplies the useful sequence. For sustained work on one metric, the [Hillclimb playbook](../../skills/brrr-mode/playbooks/hillclimb.md) holds the measurement method fixed while testing hypotheses.
 
+A hillclimb needs a baseline, a metric, correctness constraints, and a stopping condition. Test one hypothesis at a time, retain measured improvements, and discard changes that do not help without touching unrelated work. Use [benchmark-checklist](../../skills/benchmark-checklist/SKILL.md) to check that the workload, timing boundary, and comparison are valid before trusting the number.
+
+When the requested outcome is a diagnosis, choose the source of evidence explicitly:
+
+| Evidence available | Route | Expected result |
+|---|---|---|
+| A running process with a leak, CPU spin, or visual glitch | [Runtime forensics](../../skills/brrr-mode/playbooks/runtime-forensics.md) | Instrumented observations and a testable cause |
+| A saved profile or trace | [Trace forensics](../../skills/brrr-mode/playbooks/trace-forensics.md) | Attribution from the measured work to source paths |
+
+```text
+$brrr-mode read this startup profile. show where the time goes and which source paths own it. diagnose only; don't change code yet.
+```
+
 ## Use a failing check when it helps
 
 [`tdd`](../../skills/tdd/SKILL.md) starts with the smallest test that fails for the intended reason. A saved input and the real CLI can be stronger evidence than a large mocked test setup. Do not invent tests for low-impact wording or formatting changes just to satisfy a ritual.
@@ -30,6 +43,14 @@ When drafting a PR description, release note, or message for another audience, u
 For visual work on Terra, retain the supplied reference and relevant viewport or interaction state, observe the current surface, and inspect the result after acting. A visual task still needs the same truthful verification as a coding task; inaccessible or unobserved behavior remains a gap.
 
 [`no-comments`](../../skills/no-comments/SKILL.md) uses the [Comment Sicko brief](../../agents/comment-sicko.md) for a focused review. Preserve legal notices, useful public contracts, and proven constraints. A reviewer's dislike of a comment is not evidence that the constraint or suppression can safely be removed.
+
+These skills have different jobs. `deslop` removes unjustified code and local inconsistencies; `no-comments` asks whether a comment explains a real constraint or hides a design problem; `unslop` checks concrete prose patterns; `technical-writing` supplies document structure and instruction clarity. Their detailed checklists belong in those skills and remain available when selected.
+
+```text
+$unslop the README changes. keep the technical meaning and citations, but remove stock transitions and the repeated conclusion.
+```
+
+When a comment records a constraint, prove the constraint before replacing it with a type, test, or lint. When it describes a workaround in code we own, inspect whether the structure can make that workaround unnecessary. Keep uncertain external requirements until the evidence resolves them.
 
 ## Continue through the outcome
 

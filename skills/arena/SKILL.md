@@ -5,39 +5,41 @@ description: "Produce independent candidates for one task, compare them against 
 
 # Arena
 
-Use this when competing attempts can settle a real design uncertainty. Keep an existing plan brief; a small decision needs two candidates, not an open-ended tournament.
+Use competing attempts to settle a real design uncertainty. Keep a phase checklist for a substantial arena: Frame, Fan out, Cross-judge, Pick, Graft, Verify. The candidate task is the shared contract; the result is one coherent artifact rather than a collection of unrelated attempts.
 
 ## Phase A: Frame
 
-1. State the artifact and define 3–6 observable criteria before generating candidates. Candidates receive the task and constraints, without the coordinator's preferred answer.
-2. Choose two or three different approaches or review perspectives. Use the session's Codex model and reasoning settings by default. Change them only for a user-requested comparison supported by the actual delegation tool.
-3. Give each writer a disjoint output directory or an isolated worktree. A branch name alone does not isolate a working directory. Include the exact input revision and uncommitted changes when they are part of the task.
-4. Check the available delegation tools and concurrency limit. If delegation is absent, produce candidates sequentially and label the comparison as a single-agent pass. Do not invent independent reviewers.
+1. State the artifact and the source inputs every candidate receives, including the exact revision and relevant uncommitted changes.
+2. Define a concrete rubric before generation, usually a few gradeable criteria such as correctness, fit to the existing interface, reader load, and a task-specific performance or interaction property. Give candidates the real task requirements without the coordinator's preferred answer or hidden scoring notes.
+3. Choose materially different approaches or review perspectives. Use enough candidates to expose the decision without starting an open-ended tournament; honor an explicit requested comparison. Inherit the session's Codex model/effort unless the user requested another choice supported by the actual tool. Repeated runs of one available model can still provide distinct attempts; do not claim cross-model coverage.
+4. Give each writer a disjoint output directory or isolated worktree. Check actual delegation/concurrency capabilities. Without delegation, produce the alternatives sequentially and label the result as a single-agent comparison, not independent review.
 
 ## Phase B: Fan out
 
-Use the available Codex delegation API, following the [runtime contract](../../docs/codex-runtime.md). Each brief names the goal, source paths, approach, write scope, verification, and output path. Ask for the artifact, a short rationale, and the commands or evidence supporting it. Pass file pointers instead of large copied payloads.
+Use the available Codex delegation API under the [runtime contract](../../docs/codex-runtime.md). Each brief names the task, shared grounding paths, assigned approach, write scope, verification, and output location. Ask for the artifact and a short rationale explaining alternatives considered and rejected, plus commands/evidence supporting the result.
 
-Work on independent coordination or verification while candidates run. Inspect completed artifacts; a progress message is not completion. If a candidate fails, complete its scope or record the missing comparison.
+Run independent candidates concurrently within available slots while doing useful coordination or inspection. A progress message is not completion. If a candidate drops out, note the missing perspective, retry with a concrete cause when useful, or complete its scope before claiming the requested coverage.
 
 ## Phase C: Cross-judge
 
-When the decision warrants independent review and a slot is available, start a fresh read-only reviewer. Give it candidate artifacts and the rubric without revealing which candidate the coordinator prefers. Use the session model unless the user requested another supported model. A different perspective is useful without a different vendor.
+When the decision warrants independent review, give a fresh read-only reviewer the artifacts by neutral path labels and the rubric. Keep the coordinator's preferred winner out of the brief. Ask for criterion-by-criterion scores, evidence, and a recommended base. Use the inherited model unless an authorized supported comparison calls for another; vendor diversity is not a requirement.
 
-For a small decision, or without delegation, score the candidates yourself and state that no independent judge ran.
+For a small decision or unavailable delegation, score the candidates directly and state that no independent judge ran. Do not turn an explicit independent-review requirement into self-review without identifying the gap.
 
-## Phase D: Pick
+## Phase D: Pick the base
 
-Read each candidate and score it against the same criteria. Investigate disagreements with the reviewer rather than voting by count. Prefer the smaller surface and clearer ownership when outcomes are otherwise equivalent.
+Read every completed candidate end to end. Score against the same criteria rather than holistic preference, and compare the reasons with the judge's verdict. Disagreement calls for examining the evidence or ambiguous criterion, not voting by count. Prefer a base a maintainer can extend without breaking invariants; when outcomes tie, clearer ownership and a smaller API are useful tie-breakers.
 
 ## Phase E: Graft
 
-Adopt the best coherent base and only the concrete improvements another candidate demonstrates. Reimplement a graft in the chosen design rather than pasting incompatible abstractions. If candidates converge, no graft is needed. If they expose a missing requirement, resolve that requirement with the smallest useful probe before another round.
+Review each losing candidate for a concrete improvement worth porting. Keep the chosen base's organizing model and reimplement the graft coherently instead of pasting incompatible abstractions. Record its source and why it improves the result.
+
+Convergence is useful evidence and needs no forced graft. Wide divergence may expose an underspecified requirement; settle that specific uncertainty before another round rather than averaging incompatible designs. Keep exploration bounded by the decision and task budget.
 
 ## Phase F: Verify
 
-Verify the combined artifact against the original goal. A candidate's test result does not verify the synthesized result. Once the relevant behavior and required repository gates pass, finish; do not start another contest without a concrete unresolved risk.
+Verify the synthesized artifact against the original goal; individual candidate results do not prove the integration. If verification finds a miss, distinguish a missing requirement/rubric from a missed candidate insight or a faulty graft, then fix that cause. Stop once relevant behavior and required gates pass unless a concrete risk remains.
 
 ## Output
 
-Deliver the artifact with the choice, useful grafts, rejected alternatives, independent review status, verification evidence, and any missing coverage.
+Deliver the synthesized artifact with the base and rationale, rubric comparison, judge status, each useful graft and source, rejected alternatives, convergence/dropouts, and verification evidence. Keep raw worker logs in artifacts rather than pasting them into the synthesis.

@@ -15,7 +15,7 @@ This workflow targets **GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra**. Use the 
 
 | Active model | Adjustment |
 |---|---|
-| `gpt-6.3-astra` | Keep the goal, real constraints, and acceptance evidence explicit; leave methods flexible. Avoid extra style rules, prescribed thought sequences, or review rituals. |
+| `gpt-6.3-astra` | Keep the goal, real constraints, and acceptance evidence explicit; leave methods flexible. Keep unrelated style rules and review rituals out of the default prompt; preserve the specialist methods and standards the task calls for. |
 | `gpt-6-luna` | Keep each work unit concrete: input, owned scope, required output, and a check. Reuse local patterns; finish every requested unit. Before sending the final reply, check that reply itself against the requested format; a correctly formatted saved file does not satisfy a separate final-response requirement. |
 | `gpt-6.1-terra` | For visual work, anchor actions in current images or UI state and inspect the result. For writing, keep audience, purpose, source facts, and required form explicit. |
 
@@ -24,7 +24,7 @@ These are prompt choices for this model mix, not model selection commands or cap
 ## Execution contract
 
 - Establish the goal and observable completion condition. Preserve required output formats, design requirements, repository conventions, and user decisions. Plan only as much as the dependencies need.
-- Read applicable instructions and relevant source; preserve existing edits. User instructions take precedence over this skill's guidelines within the session's enforced rules.
+- Read applicable instructions and relevant source; preserve existing edits. Fix prerequisites that block the goal, and keep unrelated findings separate from the requested change. User instructions take precedence over this skill's guidelines within the session's enforced rules.
 - Resolve routine choices from evidence and continue authorized work. If your chosen method creates an obstacle, use another supported approach within scope. Obtain the user's agreement before substituting a different outcome or weakening acceptance conditions. Finish unaffected work before reporting a real blocker.
 - Evaluate factual feedback on its merits. Explain a supported conclusion, investigate uncertainty, and acknowledge and correct specific mistakes. A changed requirement updates the task; an unsupported diagnosis is a hypothesis.
 - Carry authorization across turns; a status question does not cancel the task. Before a necessary approval, finish permitted preparation. Identify the exact operation and governing rule; if a skill caused the pause, link the file and relevant instruction and distinguish its requirement from your interpretation.
@@ -70,6 +70,9 @@ Read the selected playbook only as needed. Its steps and reply suggestions are c
 
 Use **figure-it-out** for a cross-cutting task with no suitable playbook. Reach for **architect** when an interface needs design, **swarm** for independent slices, **arena** for a valuable comparison, **interrogate** for a disputed design, **control-ui** or **control-cli** for the relevant surface, and **benchmark-checklist** before reporting a performance number. Load a cleanup, writing, or `principle-*` skill only for a concrete need or explicit request; avoid automatic chains of style passes.
 
+## Engineering principles
+
+Choose the smallest sufficient change; model data and ownership clearly; delete dead abstractions; trace defects to their cause; migrate callers together; and prove the requested behavior. The [principle guide](../../docs/guide/08-principles.md) routes to the concrete techniques and decision tests behind these defaults. Read the relevant leaf when it helps a decision. Loading detail on demand preserves that expertise without requiring every task to read the whole catalog.
 
 ## Communication and delivery
 

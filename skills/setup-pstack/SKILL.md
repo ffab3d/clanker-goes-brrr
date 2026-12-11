@@ -25,6 +25,8 @@ Use the current model and effort for all roles by default. A request to change m
 
 Read the repo's run/build/test scripts and existing verification skills. Identify the smallest commands that verify the expected work and any required repository gates. Run cheap read-only readiness checks when they resolve a real uncertainty. Do not install a new harness, launch costly suites, or author formal models merely to finish setup.
 
+Check whether the project can drive the real app and capture evidence, not just compile it. If the setup request includes filling that gap, use **create-verification-skill** to discover launch, doctor, drive, observe, and cleanup paths. For a requested formal check, **create-formal-verification-skill** can identify a costly invariant, choose a suitable verifier, and record its bounds. Point to existing verification/maintenance skills when they already cover the need; do not create duplicate harnesses or impose formal modeling on an ordinary setup.
+
 If a needed capability is missing, choose an available path: sequential work without delegation, repository tests without a live browser, or source review when execution is unavailable. State what that path cannot verify. Respect actual approval and sandbox boundaries; these instructions do not grant access.
 
 ## 4. Finish

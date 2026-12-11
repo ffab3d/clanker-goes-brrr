@@ -22,7 +22,7 @@ The common routes are:
 | Resolve an empirical design choice | Prototype |
 | No existing playbook fits | figure-it-out |
 
-The [playbooks](../../skills/brrr-mode/playbooks/) hold the details. Start from the existing prompt; remove generic style, coding, or frontend directions individually when the model's defaults already meet the need. Check the effect against the same task and application requirements. A small change does not need every supporting skill or a large plan.
+The [playbooks](../../skills/brrr-mode/playbooks/) hold the detailed methods and checks. Start from the existing prompt; try removing redundant default directions individually and compare the effect on the same task and application requirements. Keep specialist detail in the skills that use it. A small change does not need every supporting skill or a large plan, but an explicitly requested standard remains part of its scope.
 
 Use the [active model's adjustment](../../skills/brrr-mode/references/model-tuning.md). For Astra, keep the goal and acceptance evidence explicit while allowing the method to change. For Luna, specify each unit's input, scope, output, and check, with the complete goal still visible. For Terra, provide the visual reference or current UI state, or the audience and source facts a writing task needs. These adjustments guide the selected model; they do not choose one.
 

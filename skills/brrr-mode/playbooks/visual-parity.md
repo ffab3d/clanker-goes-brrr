@@ -1,14 +1,15 @@
 ### Visual parity
 
-Match the user's visual target and verify the actual rendered result.
+Own equivalence to the user's visual target and verify the actual rendered result. For pixel-exact parity, the preserved baseline is the specification; visual resemblance by eye is insufficient.
 
-1. Establish the baseline or supplied reference before changing the implementation. Record relevant viewport, scale, fonts, data, and interaction state. For an exact-parity request, preserve the comparison inputs.
-2. Use an existing visual comparison harness when available. Create the smallest useful capture/diff path when needed. Name the comparison criterion; do not silently relax it or alter expected images to hide a regression.
-3. Change one coherent component or interaction at a time. Parallelize only independent ownership. Shared primitives need coordinated changes.
-4. Capture the changed surface and inspect image differences in matched conditions. Investigate deltas. Exact parity requires the agreed exact result; ordinary visual matching may use a stated tolerance for rendering noise when the user did not demand pixel equality. Never call an inaccessible or unmatched surface verified.
-5. Stop when the requested criterion is met. If an external rendering constraint prevents it, show the remaining difference and explain the concrete limit. Deliver the artifact or use **Opening a PR** as requested.
+1. Establish the baseline or supplied reference before migration. Capture the relevant state matrix, such as default, empty, loading, error, focused, or expanded states. Record viewport, scale, fonts, data, and interaction state so before and after are comparable. No capture means no claim that its state matches.
+2. Reuse an existing screenshot/diff harness when available, or create the smallest useful capture path. State the criterion before making changes. Exact parity requires the agreed exact result; ordinary visual matching may use a stated rendering-noise tolerance when the user did not demand pixel equality.
+3. Preserve the comparison's integrity. Do not edit expected images, relax thresholds, bypass the harness, or change the exercised state to make a regression disappear. If the reference itself appears wrong, show the discrepancy and resolve that requirement rather than silently replacing it.
+4. Migrate one coherent component or interaction at a time. Parallelize independent ownership; coordinate or migrate shared primitives before consumers that depend on the new shape.
+5. Capture and diff in matched conditions. Investigate pixel deltas using the rendered surface and source, then repeat the relevant capture after a correction. For an exact target, a remaining nonzero difference fails the agreed criterion unless the user changes it. An inaccessible or unmatched surface remains unverified.
+6. Stop when the requested criterion is met. If an external rendering constraint prevents it, show the remaining difference and concrete limit. Deliver the artifact or use **Opening a PR** for a safe component batch when requested.
 
-**Reply:** what matched, capture conditions, comparison result, reference paths, and any remaining difference.
+**Reply:** components or states checked, baseline/capture locations and conditions, the diff result for each, and remaining differences.
 
 #### When the task includes animation
 

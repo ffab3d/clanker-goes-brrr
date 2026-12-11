@@ -1,32 +1,42 @@
 ---
 name: figure-it-out
-description: "Design and execute a bounded workflow when no narrower playbook fits, scaling planning, verification, and evidence to the task. Use for $figure-it-out, 'figure it out', or a cross-cutting change without an established method."
+description: "Design and execute an auditable workflow when no narrower playbook fits, using explicit completion criteria, hypotheses, verification, and a decision trail. Use for $figure-it-out, 'figure it out', or a cross-cutting change without an established method."
 ---
 
 # Figure it out
 
-Define the requested result and a practical route to it, then execute. A plan is the final deliverable only when the user requested planning alone.
+Own the workflow as well as the result. Design a sequence of verifiable units, then execute it. A plan is the final deliverable only when the user requested planning alone.
 
-## Frame the work
+## Phase A: Frame
 
-Identify the acceptance criteria, authorized scope, applicable constraints, and observed unknowns. Use an available plan tool or a short checklist when it helps manage dependencies. Communicate the meaningful assumptions and proceed without an extra approval step for work already authorized.
+State the completion condition as an observable predicate: the old scenario now passes, migrated consumers use the new interface, the required output matches its reference, or the named queue reaches its authorized state. Record scope, relevant units, dependencies, and observed unknowns. Distinguish an estimate from measured work.
 
-## Choose a method
+Choose rigor by consequence. A hard-to-reverse migration or high-blast-radius change needs stronger gates and recovery evidence than a local reversible edit. Name the artifact or check that provides that rigor rather than merely promising more care. Use an available plan tool or a written phase list for substantial work, communicate meaningful assumptions, and continue within existing authorization.
 
-- Break the work into coherent units based on dependencies and risk. Investigate an uncertainty early when it could invalidate the approach.
-- Reuse existing code, tools, and checks. Add scaffolding, a prototype, or a new verification path only when the task needs it. Load a specialist workflow only for a concrete unresolved need.
-- Delegate independent slices when it saves time or improves quality. Give writers isolated worktrees or disjoint file and output ownership, with a clear goal and expected evidence. Respect tool availability, concurrency, and the session's model settings. Work sequentially when delegation is unavailable.
+## Phase B: Design the workflow
 
-## Execute and adapt
+- Decompose into coherent units that can be inspected and verified independently where possible. Investigate the riskiest uncertainty before building dependents on it.
+- Reuse the repository's verification path. When comparison matters, capture the pre-change baseline so the check can show old versus new. Build a missing harness before a risky transformation only when existing evidence cannot protect the relevant contract.
+- Name the data/interface shape and prerequisites. Use **architect** for consequential unsettled design, or a bounded **arena** comparison when alternatives can change the decision. Do not reopen an already-settled design merely to fill a phase.
+- Decide what can fan out. Give writers isolated worktrees or disjoint files/output paths, explicit inputs, a done condition, and the evidence to return. A branch name alone does not isolate a working directory. Respect available concurrency and inherit supported session settings; run sequentially when delegation is unavailable.
+- Write the phase list and ownership/dependencies where the run can be resumed. The list is a working artifact, not a new approval gate for execution already requested.
 
-Make coherent changes and inspect the resulting artifacts. Verify at points where the result can answer a meaningful question; do not rerun checks after every trivial step. Inspect delegated output and evidence before integrating it, and repeat checks invalidated by that integration.
+## Phase C: Run the hypothesis loop
 
-If a chosen method fails, diagnose the failure and replace self-imposed choices within the original scope. A blocked approach does not by itself make the requested outcome impossible. Preserve user-required methods, real permission boundaries, and existing user work. Complete unaffected parts while resolving the blocker. Ask before changing the required outcome or when a material decision or access requirement remains unresolved.
+For each meaningful unit, state the hypothesis, make the smallest justified change, inspect the real artifact, and measure against its completion condition. Keep a change that advances the goal; remove only that attempt's unsupported edits when evidence rejects it. Verify at points where the result can answer a question before building further assumptions on top. Do not rerun an unchanged check after every trivial edit.
 
-Keep enough evidence and decision context for the task to be reviewed or resumed. Use the current plan or checkpoint; add a repository audit artifact when the user requests it or the project requires one. Do not create a committed log or new enforcement rule solely to satisfy this workflow.
+Use explicit evidence states: **VERIFIED**, **NOT VERIFIED**, or **INCONCLUSIVE**. An unavailable check or a self-report is not a pass. If a result passes suspiciously easily, check whether the observation actually exercises the requirement.
 
-## Verify and deliver
+Inspect delegated artifacts and their receipts. Use an independent reviewer when the risk and runtime support it. If work satisfies a weak gate while missing the actual requirement, repair the verification contract and reassess the result. If the gate itself is wrong, explain and fix the gate within scope rather than bypassing it.
 
-Check the integrated result against the requested acceptance criteria. Match verification to the changed behavior and its consequences, and honor required repository gates. Stop additional checking when the known risk is covered. An unavailable or inconclusive check is a gap, never a pass.
+When a chosen method fails, diagnose and replace self-imposed choices within the original scope. Preserve user-required methods, real permission boundaries, and other people's work. Complete unaffected units while resolving the obstacle. Ask before changing the required outcome or when a material decision/access requirement remains unresolved.
 
-Deliver the requested result with the important decisions, verification actually performed, and any remaining gap. If blocked, give the concrete failed action or missing capability, completed work, and the next step needed to finish.
+## Phase D: Keep the decision trail
+
+For a substantial or unattended run, keep the canonical decision trail through **show-me-your-work**, following that skill's format. Record hypotheses, meaningful changes, observed outcomes, and keep/revert decisions as they happen rather than reconstructing them at the end. Link detailed measurements or an experiment ledger as evidence, and keep the next action in the checkpoint. Commit a repository audit artifact when requested or required by the project; otherwise keep it in the task's supported artifact location.
+
+## Phase E: Verify and deliver
+
+Check the integrated result against Phase A on the relevant product, data, or output, including checks invalidated by integration. A collection of passing unit results does not by itself prove the whole outcome. Honor required repository gates and stop optional checking once known risks are covered.
+
+Deliver the result, designed workflow and meaningful choices, verification evidence, and decision-trail location when used. If blocked, identify the concrete failed action or missing capability, completed work, and the next step needed. A recurring lesson can justify a scoped structural improvement, but this workflow does not require inventing a new gate for every correction.
