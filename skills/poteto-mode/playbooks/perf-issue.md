@@ -1,25 +1,13 @@
 ### Perf issue
 
-**You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
+Tie the fix to a meaningful measurement.
 
-1. Capture a baseline trace via the matching control skill. Vet the baseline, and each later number, with the **benchmark-checklist** skill.
-2. Trace the code to ground hypotheses. Don't claim a perf ceiling without running it first.
-   Try the performance mantras in order, cheapest first:
-   1. Don't do it. Stop work whose result nothing uses rather than cheapening it.
-   2. Do it, but don't do it again.
-   3. Do it less.
-   4. Do it later.
-   5. Do it when they're not looking.
-   6. Do it concurrently.
-   7. Do it cheaper.
+1. Capture the reported workload and a repeatable baseline on the relevant surface. Use **benchmark-checklist** to identify what the number measures and its variability.
+2. Trace the hot path and test causal hypotheses. Try avoiding unnecessary work, avoiding repeated work, reducing it, deferring it, overlapping it, and finally making it cheaper. Stop exploring once the requested target is established with sufficient evidence.
+3. Implement the smallest justified change. Use **architect** for an unsettled interface and a bounded worker for an independent slice when useful. Inspect the diff and collect a comparable post-change result.
+4. Check correctness and the performance risk introduced by the change. Do not claim a speedup from source inspection, an easier workload, increased errors, or a gap smaller than the measurement noise.
+5. Deliver the change with the workload, method, baseline, new result, and limits. Use **Opening a PR** when the task includes PR delivery.
 
-   When an earlier mantra meets the target, stop.
-3. Plan the fix from the trace. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured perf-issue model (default `claude-opus-5-5-xhigh-fast`). Pick each subagent's reasoning level for the job, per the Subagents section. Review the diff. Capture a post-fix trace.
-   Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next.
-4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass. Flag it.
-5. Cite the measurement in the PR.
-6. Run **Opening a PR**.
+For sustained improvement against a target, use **Hillclimb**.
 
-For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`playbooks/hillclimb.md`).
-
-**Reply:** baseline number, post-fix number, delta, artifact path.
+**Reply:** baseline, result, meaningful delta, correctness checks, and artifact references.

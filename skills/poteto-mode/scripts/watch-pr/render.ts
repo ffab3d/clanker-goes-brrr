@@ -1,4 +1,5 @@
 import type * as T from "./types.ts";
+import { mergeGateReason } from "./policy.ts";
 export const renderJson = (verdict: T.WatcherVerdict): string =>
   `${JSON.stringify(verdict)}\n`;
 function ciCell(row: T.PrSnapshot): string {
@@ -6,7 +7,10 @@ function ciCell(row: T.PrSnapshot): string {
   const was = row.ci.hadPreviousPassingCi ? ", was ✅" : "";
   switch (row.ci.kind) {
     case "ci-clean":
-      return "✅";
+      return row.ci.github.headRollupState === "PENDING" ||
+        row.ci.github.headRollupState === "EXPECTED"
+        ? "⏳ GitHub reports pending checks"
+        : "✅";
     case "ci-pending":
       return `⏳ ${row.ci.pending.length} pending${was}`;
     case "ci-failing":
@@ -22,25 +26,38 @@ function ciCell(row: T.PrSnapshot): string {
 function reviewCell(row: T.PrSnapshot): string {
   if (row.kind !== "open") return "\u2014";
   const open = row.threads.length;
-  return row.reviewAutomationRunning
-    ? open
-      ? `🤖 running, ${open} open`
-      : "🤖 running"
-    : open
-      ? `📝 ${open} open`
-      : "✅";
+  const suffix = open ? `, ${open} open` : "";
+  if (row.facts.reviewDecision === "CHANGES_REQUESTED")
+    return `⚠️ changes requested${suffix}`;
+  if (row.facts.reviewDecision === "REVIEW_REQUIRED")
+    return `⚠️ approval required${suffix}`;
+  if (row.ci.all.some((check) => check.kind === "code-review-gate"))
+    return `⚠️ approval gate${suffix}`;
+  return open ? `📝 ${open} open` : "✅";
 }
+const gateLabels: Record<T.MergeGateReason, string> = {
+  "closed-without-merge": "❌ closed",
+  "draft-pr": "⏸ draft",
+  "changes-requested": "⚠️ changes requested",
+  "review-required": "⚠️ approval required",
+  "code-review-gate": "⚠️ approval gate",
+  "mergeability-unknown": "⏳ undetermined",
+  "branch-behind": "⚠️ branch behind",
+  "github-merge-gate": "⚠️ blocked",
+};
 function mergeCell(row: T.PrSnapshot): string {
   if (row.kind === "merged") return "✅ merged";
   if (row.kind === "closed") return "❌ closed";
   if (row.facts.isDraft) return "⏸ draft";
-  if (row.facts.reviewDecision === "CHANGES_REQUESTED")
-    return "⚠️ changes requested";
-  return row.facts.mergeable === "CONFLICTING" ||
+  if (row.facts.mergeable === "CONFLICTING" ||
     row.facts.mergeStateStatus === "DIRTY" ||
-    row.facts.mergeStateStatus === "CONFLICTING"
-    ? "⚠️ conflict"
-    : "✅";
+    row.facts.mergeStateStatus === "CONFLICTING")
+    return "⚠️ conflict";
+  const gate = mergeGateReason(row, false);
+  if (gate !== null) return gateLabels[gate];
+  if (row.ci.kind === "ci-pending") return "⏳ checks pending";
+  if (row.ci.kind !== "ci-clean") return "⚠️ checks failing";
+  return row.threads.length ? "⚠️ open reviews" : "✅";
 }
 export function renderStatusTable(rows: T.NonEmpty<T.PrSnapshot>): string {
   const lines = ["| PR | CI | Review | Merge |", "| --- | --- | --- | --- |"];
@@ -59,8 +76,6 @@ function threadLine(thread: T.ReviewThread): string {
     comment?.path ?? "None",
     comment?.line ?? "None",
     comment?.authorLogin ?? "None",
-    `isBugBot=${thread.isBugbot}`,
-    `bugbotReviewPasses=${thread.bugbotReviewPasses}`,
     (comment?.body ?? "").split(/\r?\n/, 1)[0]?.slice(0, 180) ?? "",
   ].join(" ");
 }
@@ -105,16 +120,23 @@ function renderBlocker(blocker: T.MergeBlocker | StatusQueryBlocker): string {
       ].join("\n");
     }
     case "merge-gate": {
-      const action =
-        blocker.reason === "closed-without-merge"
-          ? "restore or remove the closed PR from the queued stack"
-          : blocker.reason === "draft-pr"
-            ? "mark the PR ready for review before waiting for the merge queue"
-            : "resolve the changes-requested review before waiting for the merge queue";
+      const actions: Record<T.MergeGateReason, string> = {
+        "closed-without-merge": "restore or remove the closed PR from the queued stack",
+        "draft-pr": "mark the PR ready for review when authorized",
+        "changes-requested": "resolve the changes-requested review",
+        "review-required": "obtain the required repository review approval",
+        "code-review-gate": "satisfy the repository's Code Review Gate",
+        "mergeability-unknown": "refresh GitHub mergeability before treating this PR as ready",
+        "branch-behind": "update the branch from its base and rerun required checks",
+        "github-merge-gate": "inspect and satisfy GitHub's outstanding merge requirements, then rearm",
+      };
       return [
         `BLOCKER: ${blocker.reason}`,
         `pr=${blocker.pr.number}`,
-        `action=${action}`,
+        `mergeable=${blocker.facts.mergeable}`,
+        `mergeStateStatus=${blocker.facts.mergeStateStatus}`,
+        `reviewDecision=${blocker.facts.reviewDecision}`,
+        `action=${actions[blocker.reason]}`,
       ].join("\n");
     }
     case "status-query":
@@ -151,7 +173,7 @@ export function renderPretty(verdict: T.WatcherVerdict): string {
         verdict.scope.kind === "single" && verdict.scope.pr.kind === "ready-pr"
           ? `\nmergeStateStatus=${verdict.scope.pr.proof.ci.github.mergeStateStatus}\nreviewDecision=${verdict.scope.pr.proof.gate.reviewDecision}\nisDraft=${verdict.scope.pr.proof.gate.draft === "draft-allowed"}${verdict.scope.pr.proof.gate.draft === "draft-allowed" ? "\nnote=draft allowed (--allow-draft); leave draft \u2014 do not mark ready" : ""}`
           : "";
-      return `READY: no merge conflicts, no unresolved review threads, no failing or pending checks${detail}\n`;
+      return `READY: no unresolved reviews, no failing or pending checks, repository gates satisfied${detail}\n`;
     }
     case "COMPLETE":
       return `COMPLETE: queued stack merged (${verdict.queue.length} PR${verdict.queue.length === 1 ? "" : "s"})\n`;

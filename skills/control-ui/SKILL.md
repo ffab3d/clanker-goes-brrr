@@ -5,7 +5,7 @@ description: Build or adapt a local browser/CDP harness to drive and inspect a w
 
 # Control UI
 
-Use local browser automation to verify UI behavior with evidence. First reuse the repo's own Playwright, browser, or Electron harness if it exists; otherwise assemble a temporary local harness around the app's dev server or Chromium debug port.
+Use local browser automation to verify UI behavior with evidence. First reuse the repo's own Playwright, browser, or Electron harness if it exists. Check the browser/GUI tools and access actually available in this Codex session, then follow their documented APIs. A shell does not imply a browser is installed or that native UI control exists. Assemble a temporary local harness only when the environment supports it.
 
 ## What It Is Used For
 
@@ -13,7 +13,7 @@ Use local browser automation to verify UI behavior with evidence. First reuse th
 - Verifying visual or accessibility changes with screenshots and snapshots.
 - Checking local web, IDE, or Electron behavior before shipping.
 - Capturing console logs, network logs, CPU profiles, traces, or heap snapshots.
-- Creating before/after evidence for `verify-this`.
+- Creating before/after evidence for a project verification skill.
 
 ## Setup Pattern
 
@@ -104,6 +104,6 @@ When multiple app windows/tabs share a debug port:
 - Do not rely on stale element references after navigation or structural changes.
 - Avoid coordinate clicks unless a fresh screenshot was captured immediately before the click.
 - Keep test data local and disposable.
-- Do not store screenshots or heap snapshots from privacy-sensitive workspaces unless the user explicitly agrees.
+- Capture only task-relevant evidence in an authorized location. Avoid unrelated pages, credentials, and sensitive heap contents; redact secrets from shared artifacts.
 - Do not hard-code selectors, ports, or script paths from another repository. Discover the current repo's local app markers.
-- Clean up dev servers, debug sessions, and temp profiles when done.
+- Clean up only the dev servers, debug sessions, and temporary profiles you started. Preserve the task's screenshots and traces. If the required browser or GUI is unavailable, complete useful non-UI checks and report the live behavior as unverified.

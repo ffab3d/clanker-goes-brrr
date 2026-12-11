@@ -1,11 +1,10 @@
 ### Runtime forensics
 
-**You own the diagnosis. Instrument the live process, don't theorize from source.** The deliverable is a cited diagnosis, not a fix.
+Diagnose behavior using a live signal and its source.
 
-1. Capture the live signal on the matching surface via the control skill: a CPU profile for a spinning process, a heap snapshot for a leak, a CDP trace for a visual glitch. A real artifact, not a guess.
-2. Reduce the artifact to the smoking gun: the function on the hot path, the retainer chain from the leaked object to a GC root, the loop firing without input. Parse large artifacts in a subagent (the **guard-the-context-window** principle skill), keep the reduced finding in the main thread. Pick each subagent's reasoning level for the job, per the Subagents section.
-3. Prove the mechanism before believing it. Inject instrumentation via CDP eval on the running process, or hotfix the live code without reloading, to confirm the hypothesis cheaply.
-4. Map the finding back to source: file, symbol, the line that allocates or schedules.
-5. Throughput checkpoint stays one line: `throughput checkpoint: n/a, read-only forensics`.
+1. Capture the relevant signal with tools actually available: a CPU profile, heap snapshot, runtime log, or browser trace. Preserve the capture. If access is blocked, report the exact missing capability and analyze available evidence.
+2. Reduce the signal to the hot path, retention chain, repeated event, or wait. Delegate large artifact parsing when useful and keep summaries in the main thread.
+3. Test the mechanism with a small observation or instrumented development reproduction. Do not hot-patch a production process or mutate user state merely because diagnosis was requested. Report uncertainty when no safe confirmation is available.
+4. Map the evidence back to source symbols and explain the causal chain. A diagnosis-only request ends here; an authorized fix continues through **Bug fix** or **Perf issue**.
 
-**Reply:** the signal captured, the reduced finding, how you proved the mechanism, the source location, artifact paths. No fix unless asked. Hand back to Bug fix or Perf once the cause is known.
+**Reply:** captured signal, evidence-supported mechanism, source location, confidence, and artifact paths.

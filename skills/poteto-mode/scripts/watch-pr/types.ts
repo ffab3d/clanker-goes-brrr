@@ -66,8 +66,6 @@ export interface ReviewComment {
 export interface ReviewThread {
   readonly id: string;
   readonly firstComment: ReviewComment | null;
-  readonly isBugbot: boolean;
-  readonly bugbotReviewPasses: number;
 }
 interface CheckDetails {
   readonly name: string;
@@ -97,23 +95,24 @@ export interface CommitRollup {
 }
 export interface GitHubMergeRefusal {
   readonly kind: "refused";
-  readonly mergeStateStatus: "BLOCKED";
+  readonly mergeStateStatus: MergeStateStatus;
   readonly headRollupState: "ERROR" | "FAILURE";
 }
-export type GitHubMergeAllowed =
-  | {
-      readonly kind: "allowed";
-      readonly basis: "merge-state";
-      readonly mergeStateStatus: Exclude<MergeStateStatus, "BLOCKED">;
-      readonly headRollupState: RollupState;
-    }
-  | {
-      readonly kind: "allowed";
-      readonly basis: "rollup";
-      readonly mergeStateStatus: "BLOCKED";
-      readonly headRollupState: Exclude<RollupState, "ERROR" | "FAILURE">;
-    };
-export type GitHubMergeAssessment = GitHubMergeAllowed | GitHubMergeRefusal;
+export interface GitHubMergeAllowed {
+  readonly kind: "allowed";
+  readonly basis: "merge-state";
+  readonly mergeStateStatus: "CLEAN" | "HAS_HOOKS" | "DRAFT";
+  readonly headRollupState: "SUCCESS" | null;
+}
+export interface GitHubMergeGated {
+  readonly kind: "gated";
+  readonly mergeStateStatus: MergeStateStatus;
+  readonly headRollupState: Exclude<RollupState, "ERROR" | "FAILURE">;
+}
+export type GitHubMergeAssessment =
+  | GitHubMergeAllowed
+  | GitHubMergeRefusal
+  | GitHubMergeGated;
 interface CiBase {
   readonly source: CheckRead["source"];
   readonly all: NonEmpty<Check>;
@@ -140,7 +139,7 @@ export type CiClean = CiBase & {
   readonly kind: "ci-clean";
   readonly failed: readonly [];
   readonly pending: readonly [];
-  readonly github: GitHubMergeAllowed;
+  readonly github: GitHubMergeAllowed | GitHubMergeGated;
 };
 export type CiState = CiFailing | CiGithubRejected | CiPending | CiClean;
 export type PrSnapshot =
@@ -155,7 +154,6 @@ export type PrSnapshot =
       readonly facts: PullRequestFacts;
       readonly threads: readonly ReviewThread[];
       readonly ci: CiState;
-      readonly reviewAutomationRunning: boolean;
     };
 export interface ReadyPr {
   readonly kind: "ready-pr";
@@ -163,10 +161,10 @@ export interface ReadyPr {
   readonly proof: {
     readonly mergeability: "clear";
     readonly threads: readonly [];
-    readonly ci: CiClean;
+    readonly ci: CiClean & { readonly github: GitHubMergeAllowed };
     readonly gate: {
       readonly state: "OPEN";
-      readonly reviewDecision: Exclude<ReviewDecision, "CHANGES_REQUESTED">;
+      readonly reviewDecision: "APPROVED" | null;
       readonly draft: "not-draft" | "draft-allowed";
     };
   };
@@ -179,7 +177,12 @@ export interface MergedPr {
 export type MergeGateReason =
   | "closed-without-merge"
   | "draft-pr"
-  | "changes-requested";
+  | "changes-requested"
+  | "review-required"
+  | "code-review-gate"
+  | "mergeability-unknown"
+  | "branch-behind"
+  | "github-merge-gate";
 export type MergeBlocker =
   | {
       readonly kind: "merge-conflicts";
@@ -200,6 +203,7 @@ export type MergeBlocker =
       readonly kind: "merge-gate";
       readonly pr: PrContext;
       readonly reason: MergeGateReason;
+      readonly facts: PullRequestFacts;
     };
 export type QueryFailure =
   | {

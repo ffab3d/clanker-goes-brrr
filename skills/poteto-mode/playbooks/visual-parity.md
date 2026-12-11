@@ -1,11 +1,11 @@
 ### Visual parity
 
-**You own pixel-exact equivalence. The baseline is the spec. You do not touch it.** Equivalence is verified by image diff, not by eye.
+Match the user's visual target and verify the actual rendered result.
 
-1. Establish the baseline first, before any migration: a visual regression harness that screenshots the current component across its states, plus the target when matching two implementations. No baseline, no parity claim. A blocking prerequisite, not a follow-up.
-2. Anti-shortcut clauses, stated and held: no harness modifications, no baseline tampering, no component restructuring to make a diff pass. If the baseline looks wrong, stop and ask, don't edit it.
-3. Migrate one component at a time. Parallelize across worktrees, one owner per component (the **separate-before-serializing-shared-state** principle skill). Shared primitives migrate first as a blocking phase.
-4. Verify each component against its baseline via image diff on the matching surface via the control skill. A nonzero diff is a fail. Investigate the pixel delta. `/loop` per component until the diff is zero.
-5. Run **Opening a PR** per component or per safe batch.
+1. Establish the baseline or supplied reference before changing the implementation. Record relevant viewport, scale, fonts, data, and interaction state. For an exact-parity request, preserve the comparison inputs.
+2. Use an existing visual comparison harness when available. Create the smallest useful capture/diff path when needed. Name the comparison criterion; do not silently relax it or alter expected images to hide a regression.
+3. Change one coherent component or interaction at a time. Parallelize only independent ownership. Shared primitives need coordinated changes.
+4. Capture the changed surface and inspect image differences in matched conditions. Investigate deltas. Exact parity requires the agreed exact result; ordinary visual matching may use a stated tolerance for rendering noise when the user did not demand pixel equality. Never call an inaccessible or unmatched surface verified.
+5. Stop when the requested criterion is met. If an external rendering constraint prevents it, show the remaining difference and explain the concrete limit. Deliver the artifact or use **Opening a PR** as requested.
 
-**Reply:** components migrated, the diff result for each, the baseline harness location, what's left.
+**Reply:** what matched, capture conditions, comparison result, reference paths, and any remaining difference.

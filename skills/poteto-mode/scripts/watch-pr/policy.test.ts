@@ -29,6 +29,7 @@ import type {
   RollupState,
 } from "./types.ts";
 import { parsePrNumber } from "./types.ts";
+import { renderStatusTable } from "./render.ts";
 
 const context = (number: number): PrContext => ({
   owner: "owner",
@@ -44,22 +45,28 @@ const options = {
 } satisfies PollingOptions;
 
 describe("readiness truth table", () => {
-  it("covers every specified row and every UNKNOWN rollup value", () => {
+  it("requires positive GitHub merge evidence independently of visible checks", () => {
     const cases: readonly [
       PullRequestFacts["mergeStateStatus"],
       RollupState,
-      "allowed" | "refused",
+      "allowed" | "refused" | "gated",
     ][] = [
       ["BLOCKED", "FAILURE", "refused"],
       ["BLOCKED", "ERROR", "refused"],
-      ["BLOCKED", "PENDING", "allowed"],
-      ["UNSTABLE", "FAILURE", "allowed"],
-      ["UNKNOWN", "ERROR", "allowed"],
-      ["UNKNOWN", "EXPECTED", "allowed"],
-      ["UNKNOWN", "FAILURE", "allowed"],
-      ["UNKNOWN", "PENDING", "allowed"],
-      ["UNKNOWN", "SUCCESS", "allowed"],
-      ["UNKNOWN", null, "allowed"],
+      ["BLOCKED", "SUCCESS", "gated"],
+      ["BLOCKED", "PENDING", "gated"],
+      ["UNSTABLE", "FAILURE", "refused"],
+      ["UNSTABLE", "SUCCESS", "gated"],
+      ["UNKNOWN", "ERROR", "refused"],
+      ["UNKNOWN", "EXPECTED", "gated"],
+      ["UNKNOWN", "FAILURE", "refused"],
+      ["UNKNOWN", "PENDING", "gated"],
+      ["UNKNOWN", "SUCCESS", "gated"],
+      ["UNKNOWN", null, "gated"],
+      ["BEHIND", "SUCCESS", "gated"],
+      ["HAS_HOOKS", "SUCCESS", "allowed"],
+      ["CLEAN", "PENDING", "gated"],
+      ["CLEAN", "FAILURE", "refused"],
       ["CLEAN", "SUCCESS", "allowed"],
     ];
     for (const [mergeStateStatus, headRollupState, expected] of cases) {
@@ -67,6 +74,104 @@ describe("readiness truth table", () => {
         assessGitHubMerge({ mergeStateStatus, headRollupState }).kind
       ).toBe(expected);
     }
+  });
+
+  it("reports required review approval without inventing a CI failure", async () => {
+    const snapshot = await readSnapshot({
+      reader: fakeReader({
+        facts: { mergeStateStatus: "BLOCKED", reviewDecision: "REVIEW_REQUIRED" },
+      }),
+      context: context(1),
+      pendingHistory: "include",
+      allowDraft: false,
+    });
+    expect(classifyPr(snapshot)).toMatchObject({
+      kind: "blocker",
+      blocker: { kind: "merge-gate", reason: "review-required" },
+    });
+    expect(snapshot).toMatchObject({ ci: { kind: "ci-clean" } });
+    expect(renderStatusTable([snapshot])).toContain(
+      "| ✅ | ⚠️ approval required | ⚠️ approval required |"
+    );
+  });
+
+  it("blocks unresolved merge requirements even with passing CI and approval", async () => {
+    const cases = [
+      [{ mergeStateStatus: "BLOCKED" }, "github-merge-gate"],
+      [{ mergeStateStatus: "UNSTABLE" }, "github-merge-gate"],
+      [{ mergeStateStatus: "BEHIND" }, "branch-behind"],
+      [{ mergeStateStatus: "UNKNOWN" }, "mergeability-unknown"],
+      [{ mergeable: "UNKNOWN" }, "mergeability-unknown"],
+    ] as const;
+    for (const [facts, reason] of cases) {
+      const snapshot = await readSnapshot({
+        reader: fakeReader({ facts }),
+        context: context(1),
+        pendingHistory: "include",
+        allowDraft: false,
+      });
+      expect(classifyPr(snapshot)).toMatchObject({
+        kind: "blocker",
+        blocker: { kind: "merge-gate", reason },
+      });
+      expect(renderStatusTable([snapshot])).not.toContain("| ✅ | ✅ | ✅ |");
+    }
+  });
+
+  it("reports an outstanding Code Review Gate as an approval blocker", async () => {
+    const snapshot = await readSnapshot({
+      reader: fakeReader({
+        fastPath: {
+          kind: "checks",
+          checks: [{ ...pendingCheck("Code Review Gate"), kind: "code-review-gate", name: "Code Review Gate" }],
+        },
+      }),
+      context: context(1),
+      pendingHistory: "include",
+      allowDraft: false,
+    });
+    expect(classifyPr(snapshot)).toMatchObject({
+      kind: "blocker",
+      blocker: { kind: "merge-gate", reason: "code-review-gate" },
+    });
+  });
+
+  it("does not render a pending head rollup as successful CI", async () => {
+    const snapshot = await readSnapshot({
+      reader: fakeReader({ commitRollups: [{ oid: "head", state: "PENDING" }] }),
+      context: context(1),
+      pendingHistory: "include",
+      allowDraft: false,
+    });
+    expect(classifyPr(snapshot)).toMatchObject({
+      kind: "blocker",
+      blocker: { kind: "merge-gate", reason: "github-merge-gate" },
+    });
+    expect(renderStatusTable([snapshot])).toContain("GitHub reports pending checks");
+  });
+
+  it("allows clean mergeable PRs and only explicitly allowed drafts", async () => {
+    const snapshot = await readSnapshot({
+      reader: fakeReader(),
+      context: context(1),
+      pendingHistory: "include",
+      allowDraft: false,
+    });
+    expect(classifyPr(snapshot).kind).toBe("ready");
+    const draft = await readSnapshot({
+      reader: fakeReader({ facts: { isDraft: true, mergeStateStatus: "DRAFT" } }),
+      context: context(1),
+      pendingHistory: "include",
+      allowDraft: true,
+    });
+    expect(classifyPr(draft)).toMatchObject({
+      kind: "blocker",
+      blocker: { kind: "merge-gate", reason: "draft-pr" },
+    });
+    expect(classifyPr(draft, true)).toMatchObject({
+      kind: "ready",
+      pr: { proof: { gate: { draft: "draft-allowed" } } },
+    });
   });
 
   it("turns a clean visible list plus GitHub refusal into an explicit CI blocker", async () => {
@@ -92,6 +197,22 @@ describe("readiness truth table", () => {
 });
 
 describe("snapshot query planning", () => {
+  it("keeps review service checks pending regardless of their names", async () => {
+    const names = ["Security review", "PR review automation", "ci"];
+    const snapshot = await readSnapshot({
+      reader: fakeReader({
+        fastPath: { kind: "checks", checks: names.map(pendingCheck) },
+      }),
+      context: context(2),
+      pendingHistory: "omit",
+      allowDraft: false,
+    });
+    expect(classifyPr(snapshot)).toMatchObject({
+      kind: "waiting",
+      pending: names.map((name) => ({ name })),
+    });
+  });
+
   it("does not query commit rollups while queued checks are pending", async () => {
     const reader = fakeReader({
       fastPath: { kind: "checks", checks: [pendingCheck()] },

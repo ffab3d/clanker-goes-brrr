@@ -1,51 +1,42 @@
 # Word the prompt
 
-A prompt states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec.
+State the result and how to recognize it. Add constraints and evidence already available. Let Codex investigate facts it can obtain itself.
 
-## Put in
+## Include what changes the work
 
-- The goal. Say what is wrong or what the user wants.
-- The done check. It can pass or fail. "Make it better" and a duration are not checks.
-- The proof to show. Ask for the real command output, a video of the flow, the stored value, or a before and after number.
-- What the user already knows. A symptom, a repro step, a log, or a link saves the agent a search.
-- The real constraints. "repro first", "don't change any code yet", "zero behavior change", and "let me review before proceeding" each change what the agent does.
+- The goal and a finish condition that can pass or fail.
+- A symptom, saved input, log, or source link that narrows the search.
+- The evidence needed to trust the outcome.
+- Scope such as “read only,” “preserve behavior,” or “open a PR.”
+- A review gate when the user specifically wants one.
 
-## Leave out
+State a suspected cause as a hypothesis. Ask for a brief restatement when the source report could mean several things. Do not prescribe a long chain of skills unless the sequence itself matters.
 
-- The how. Say what to achieve, and leave the agent room to find a better way.
-- A list of skills or steps. A hand-written order drops or reorders steps the playbook keeps. Name a skill only to override one choice.
-- The user's theory of the cause, until the agent restates the problem. A stated guess narrows the search.
+## Load relevant context
 
-## Load the context first
+Use the current conversation, supplied checkpoint, repository instructions, and authorized project records. `recall` can help recover available context, but no skill should invent access to earlier conversations. Use `how` for mechanics and `why` for recorded intent when those facts affect the change.
 
-- For a noisy report, ask the agent to restate the underlying issue in its own words and in plain English before it does anything else. A misreading shows up before any code exists.
-- In a fresh chat, `/recall` earlier work on the topic. Old chats hold context that the new agent lacks.
-- Before a change to unfamiliar code, ask `/how` for the mechanics and `/why` for the reasons. An agent with no traced model fixes the symptom at the first plausible spot.
-- Ask `/teach` to make the case for a choice, as in "convince me it fixes the cause and not the symptom". A case is easier to check than a summary.
+## Plan only as far as needed
 
-## Design before the plan
+Name the next verifiable steps. Test an empirical uncertainty with a small experiment. Compare alternatives when the decision is expensive to undo. A routine edit does not need multiple prototypes or a review panel.
 
-- Never take the first design. Ask for prototypes of a few options, with screenshots or videos for UI, and pick from the evidence.
-- Let prototypes answer the open questions. Don't review an abstract plan adversarially, because reviewers invent risks that never happen.
-- For a shared package or API, ask for the README or a tutorial first, then work back to the code. The doc becomes the target the agent checks itself against.
-- Ask for the plan only after the design is settled. Each step of the plan ends in a check.
+When the user asks for implementation, continue after planning. When they ask for a plan or an explicit review gate, stop at that deliverable.
 
-## Follow up short
+## Preserve continuity
 
-- "do it", "continue", and "keep going until done" are whole prompts once the chat holds the task.
-- Start with "new task" when the subject changes. Otherwise the mode treats the message as the next step.
+“Continue” keeps the original goal, constraints, and authorization. A clarification updates the task. “New task” replaces the objective when that is the user's intent.
+
+For long work, keep a checkpoint with the current branch, completed checks, decisions, blockers, and next action. Reconcile it with live state after a handoff or compaction.
 
 ## Before stepping away
 
-- Say "im going to bed" or "im stepping away" so the agent stops asking.
-- Write done as checks every iteration can run, and give `/loop` that predicate.
-- Ask for a fresh worktree off a named base.
-- Pre-answer what the agent would stop for, such as "don't ask me before committing".
-- Ask for a decision log to audit later.
-- Give an exit: "if you're truly stuck after a few hours, stop and write up why".
+Give the finish condition and requested delivery. Use a separate worktree when it prevents conflicting edits. Request a concise decision log for consequential choices and a checkpoint for resumption. A duration is a resource bound, not a definition of success.
+
+The active runtime determines whether work can continue in the background. A skill does not create future wake-ups or bypass an approval requirement.
 
 ## Steer in one line
 
-- Restate the goal: "i said the goal is to repro. i did not ask for a fix yet."
-- Name the principle: "apply prove it works. show me the real output, not the build log."
-- A principle name works because the agent already read the rule. Its reply names the decision the rule changed.
+- “The goal is to reproduce the bug. Do not fix it yet.”
+- “Run the acceptance check and show the actual result.”
+- “Keep the decisions already made and resume the next incomplete step.”
+- “Name the unresolved risk before adding more tests.”

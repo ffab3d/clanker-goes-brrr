@@ -5,7 +5,7 @@ description: Build or adapt a local harness to drive, inspect, and profile an in
 
 # Control CLI
 
-Use a repeatable local harness to exercise an interactive CLI instead of poking at it manually. First reuse the repo's own test/demo harness if it exists; otherwise assemble a temporary harness from standard local tools.
+Use a repeatable local harness to exercise an interactive CLI instead of poking at it manually. First reuse the repo's own test/demo harness if it exists; otherwise assemble a temporary harness from tools actually available in this Codex environment. Check shell, PTY, executable, and sandbox access before choosing a recipe. If a shell call returns a running-session handle, keep it and use the matching session API instead of launching duplicate processes.
 
 ## What It Is Used For
 
@@ -24,7 +24,7 @@ Use a repeatable local harness to exercise an interactive CLI instead of poking 
 5. Send one action at a time: text, Enter, arrows, Escape, Ctrl-C, resize.
 6. Wait for a concrete screen pattern or prompt before the next action.
 7. Save the transcript and any profile artifacts.
-8. Kill the session cleanly.
+8. Tear down only the session you started. Keep verification evidence in the task's named artifact location.
 
 ## Harness Options
 
@@ -104,6 +104,6 @@ If the CLI needs richer terminal control, use `pty.fork()` or an existing PTY li
 
 - Prefer deterministic waits over sleeps. If you must sleep, explain why.
 - Do not send credentials or destructive commands into a controlled session.
-- Keep the harness in `/tmp` unless the repo already has a testing/demo harness.
+- Keep one-off probes in an available writable scratch directory unless the repo already has a testing/demo harness.
 - Do not hard-code paths from another repository. Adapt commands to the current repo's scripts and runtime.
-- Clean up tmux sessions, temp dirs, inspector processes, and demo artifacts unless the user asks to keep them.
+- Clean up sessions, scratch state, and inspector processes you started. Preserve evidence required for the task, and confirm it survives cleanup. If execution is unavailable, state what remains unverified rather than inventing a transcript.

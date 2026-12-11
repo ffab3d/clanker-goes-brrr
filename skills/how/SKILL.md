@@ -1,21 +1,14 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
-disable-model-invocation: true
+description: "Explain how code works, including ownership, runtime flow, and module boundaries. Use for code walkthroughs, subsystem architecture, or deciding where a change belongs. Use why for motivation."
 ---
 
 # How
 
-Explore the codebase to answer "how does X work?" questions.
+Answer the user's question from the code. State a reasonable scope interpretation and explore; ask only when the ambiguity changes the answer materially.
 
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
+For a broad subsystem, delegate a bounded read-only exploration if the current Codex session supports it. Give the worker the question, source paths, applicable instructions, and an explicit no-edits rule. Ask for the architecture, runtime path, important boundaries, and source evidence. Inherit the session model and use the actual tool schema.
 
-## 1. Explain
+For a small question or without delegation, explore directly. Do not turn delegation into a prerequisite for an explanation.
 
-Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
-
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
-
-## 2. Present
-
-Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+Read enough of the cited code to validate the account. Explain the mechanism in plain language, starting from the user's entry point, with links or file references for specific claims. Preserve uncertainty when the source does not establish a reason. Own the final explanation instead of forwarding an unchecked worker report.

@@ -64,8 +64,7 @@ const ready = {
 
 void ready;
 
-// PR 179929's shape. Each assertion below stays a single short statement so a
-// reformat cannot drift the directive away from the line that actually errors.
+// Keep each assertion on one line so formatting cannot detach its directive.
 const refused = {
   kind: "allowed",
   basis: "rollup",
@@ -91,3 +90,20 @@ void refusalIsNotAllowed;
 void refusalIsNotClean;
 void readyWithBlockerExit;
 void readyWithoutProof;
+
+const blocked = { kind: "allowed", basis: "merge-state", mergeStateStatus: "BLOCKED", headRollupState: "SUCCESS" } as const;
+
+// @ts-expect-error Passing CI cannot prove that a blocked merge is allowed.
+const blockedIsNotAllowed: GitHubMergeAllowed = blocked;
+
+const gatedCi = { ...cleanCi, github: { kind: "gated", mergeStateStatus: "BLOCKED", headRollupState: "SUCCESS" } } satisfies CiClean;
+
+// @ts-expect-error Clean CI with an outstanding merge gate is not READY.
+const gatedIsNotReady: ReadyPr = { ...readyPr, proof: { ...readyPr.proof, ci: gatedCi } };
+
+// @ts-expect-error A required review cannot appear in readiness proof.
+const requiredReviewIsNotReady: ReadyPr = { ...readyPr, proof: { ...readyPr.proof, gate: { ...readyPr.proof.gate, reviewDecision: "REVIEW_REQUIRED" } } };
+
+void blockedIsNotAllowed;
+void gatedIsNotReady;
+void requiredReviewIsNotReady;
