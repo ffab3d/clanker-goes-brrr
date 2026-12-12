@@ -1,31 +1,38 @@
 ---
 name: interrogate
-description: "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive."
-disable-model-invocation: true
+description: "Find concrete failures in a change or design using independent adversarial perspectives and reproducible evidence. Use for $interrogate, adversarial review, stress testing, or finding blind spots."
 ---
 
 # Interrogate
 
-Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes.
+Review the requested change. Report findings; apply fixes only when the user also asked for fixes.
 
 ## Frame
 
-The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent with the **in-your-own-words** skill, from the user's message, the commits, and the PR description. Ask the user when the intent is unclear.
+Use the named scope, otherwise the branch diff from its merge base through the working tree. Read the goal, changed code, and applicable repository instructions. State any consequential interpretation and investigate before asking for information the repository can answer.
 
-## Fan out
+Restate the intent in plain language from the user's request, commits, and PR description; use [in-your-own-words](../in-your-own-words/SKILL.md) when that framing needs care. Include relevant uncommitted changes in the reviewers' inputs. A review of an earlier committed tree does not cover the current working tree.
 
-Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with four changes. Read the `interrogate reviewers` line in place of `arena runners`. Copy the scope's uncommitted changes into each worktree. Spawn each adversary as a general-purpose subagent (`generalPurpose` in Cursor). In place of the arena task and rationale, give each adversary the scope, the intent, and this brief:
+## Review
 
-> Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
+Select complementary perspectives relevant to the risk, such as caller behavior, state/concurrency, and verification gaps. Follow **arena**'s isolation and capability checks. Inherit the session's Codex model. A model comparison requires the user's request and supported settings.
+
+Give fresh reviewers the scope, intent, input revision, and this brief, without the implementer's proposed verdict:
+
+> Find changes that break the intended behavior. Give each finding a source location, triggering conditions, expected behavior, observed behavior, and the smallest repro command when it can run. Keep probes in your assigned scratch directory or worktree. Do not edit the implementation. Separate reproduced failures from source-proven defects and unresolved hypotheses. No findings is a valid result.
+
+For a design or plan, use a small prototype or a probe of the current code when it can test the disputed premise. A reproduced finding includes the exact command, the output or artifact actually observed, and the result the intent requires. Do not present an unexecuted proposed repro as a run. Style, naming, and structural preferences are not defects unless they break a stated requirement or supported behavior.
+
+Without delegation, perform these passes sequentially and disclose that no independent review ran. Do not require runtime execution for a defect conclusively established by source, such as a removed required argument; explain the evidence and its limits.
 
 ## Verify
 
-Verify each finding per arena Phase F by rerunning its command. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.
+Inspect each finding against the real code. Re-run an inexpensive repro when it materially confirms the claim. Drop findings that contradict the goal, depend on speculative future work, or lack support. Merge duplicate root causes. Do not turn unavailable tests into clean review results or invent output.
 
-Skip arena Phases C, D, and E. Adversaries find different failures, so the verdict keeps every verified finding, not one adversary's list.
+Keep the union of verified findings across reviewers. This is not a contest that selects one reviewer's list or discards a minority finding. Record why a candidate was dropped and retain any coverage limitation separately; lack of execution may limit a hypothesis without refuting it.
 
 ## Output
 
-- **Intent**: the restatement.
-- **Findings**: for each verified finding, the command, its output, how it breaks the intent, and the adversaries that found it. Say "no verified findings" when none survive.
-- **Dropped**: for each adversary, the count of dropped findings and why.
+Lead with actionable findings, ordered by impact. For each, give the location, trigger, expected and actual behavior, the repro command and observed result when run, or the conclusive source evidence when not. Name which review perspective found it when useful. State the intent briefly enough to assess whether the finding breaks it.
+
+Say `no verified findings` when none survive. Summarize dropped findings and their reasons by reviewer or perspective, then name material coverage gaps and whether independent review ran. Keep unresolved hypotheses separate from confirmed defects. Follow the user's output contract and do not apply fixes unless already authorized.

@@ -1,3 +1,21 @@
+# Fork reconciliation log
+
+This section records source integration in `ffab3d/clanker-goes-brrr`. The source mirror's original log is preserved below as attributed history.
+
+## 2026-12-11: reconcile the imported main snapshot
+
+The incoming main commit [`51887e6082c91f8650b8704685f107a8e2ddcb7c1dde89cb5a6e662cdbc2fbda`](https://github.com/ffab3d/clanker-goes-brrr/commit/51887e6082c91f8650b8704685f107a8e2ddcb7c1dde89cb5a6e662cdbc2fbda) imports the pstack 0.15.51 snapshot from [`backnotprop/pstack` at `67d4f267d4a4c346d75fdfea0a00d278f00f7fbd`](https://github.com/backnotprop/pstack/tree/67d4f267d4a4c346d75fdfea0a00d278f00f7fbd). Reconciliation in [PR #1](https://github.com/ffab3d/clanker-goes-brrr/pull/1) preserves the Codex-first workflow, the brrr names, and the focused GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra guidance.
+
+The retained bundle keeps its 58 native explicit-invocation policies and the existing implicit invocation settings for `control-cli`, `control-ui`, `deslop`, and `setup-pstack`. The source snapshot has 59 explicit policies because it also includes `make-bot-ui`, which remains outside this fork's retained bundle. The reconciliation carries relevant watcher fixes for fork queries and terminal control characters while preserving the fork's approval and merge gates. Source artwork and the legacy policy script are retained as [snapshot material](mirror-assets/README.md); current maintenance follows [MIRROR.md](MIRROR.md).
+
+This entry identifies the source and reconciliation decisions. It does not claim a fresh upstream check or adopt the imported log's test results as verification of this fork.
+
+## Imported source history
+
+The remainder of this file is the original `SYNC-LOG.md`, preserved verbatim from the source snapshot above. Its dates, issue and PR numbers, tests, environment details, and upstream checks belong to `backnotprop/pstack` and its `cursor/plugins/pstack` source as reported by those maintainers. References to other harnesses, earlier models, and `poteto-mode` are historical context, not instructions for the current fork.
+
+---
+
 # Sync log
 
 Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack), newest first. A check with no upstream change gets an entry too.

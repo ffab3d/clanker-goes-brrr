@@ -1,7 +1,6 @@
 ---
 name: principle-outcome-oriented-execution
 description: "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code."
-disable-model-invocation: true
 ---
 
 # Outcome-Oriented Execution
@@ -18,4 +17,4 @@ Optimize for the intended, verifiable end state rather than preserving smooth in
 - Use this for planned rewrites and migrations with explicit phase boundaries
 - Declare where temporary breakage is acceptable
 - Keep high-signal checks for actively touched areas while migrating
-- Require full static and runtime verification at plan completion
+- Verify the completed migration against the affected contract and required repository gates

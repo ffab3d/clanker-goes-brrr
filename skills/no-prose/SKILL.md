@@ -1,46 +1,39 @@
 ---
 name: no-prose
-description: "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose."
-disable-model-invocation: true
+description: "Audit agent-facing prose claim by claim, replace mechanical rules with real enforcement, and evaluate uncertain guidance with blinded ablation when warranted. Preserve specialist knowledge, required contracts, and discoverability. Use for $no-prose or instruction cleanup."
 ---
 
 # No prose
 
-Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
+Audit the files or directories the user named, otherwise the repository's agent-facing instructions. Preserve operational knowledge while reducing what a fresh Codex session must load.
 
-Scope defaults to the repository root, or to the directories and files the caller names.
+## Inventory
 
-## 1. Inventory and classify
+Read applicable `AGENTS.md`/`AGENTS.override.md` files, relevant `.agents/skills/` or repository skill sources, and architecture, specification, or operational docs within the scope. Distinguish always-loaded instructions from material loaded only for a specific task. Record per-file and total byte sizes before and after a multi-file audit; a small cleanup does not need a generated inventory.
 
-List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, your harness's rules and skills folders (`.cursor/rules/**` and `.cursor/skills/**` in Cursor, `.claude/rules/**` and `.claude/skills/**` in Claude Code, `.agents/skills/**` in Codex, OpenCode, and others), and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
+Classify each claim, not only each file: restates an authoritative implementation or check; mechanically enforceable; operational or permission constraint; or domain knowledge and judgment that the task needs. Identify stale statements and duplicate sources. A detailed catalog, example, or decision framework in an explicitly invoked skill is not redundant merely because a model might know it.
 
-## 2. Enforce first and delete dead prose
+## Simplify
 
-Apply the **principle-encode-lessons-in-structure** skill before ablating any prose.
+1. Remove broad formatting, coding, or frontend prescriptions one at a time when they add no task-specific value. Preserve genuine project conventions, design constraints, output contracts, and deliberate user-invoked behavior. Check the implementation and callers before deleting a stale or duplicate claim; keep a pointer when the authoritative source still needs to be discoverable.
+2. Follow [encode-lessons-in-structure](../principle-encode-lessons-in-structure/SKILL.md) for a recurring mechanical rule. Reuse an existing type, typed API, lint, or gate. Add enforcement only within scope and when its protection justifies its maintenance cost; an actionable diagnostic names the supported replacement. Prove the check catches a real violation and permits a valid case before removing the instruction it replaces. Preserve rationale or discovery information that the check cannot express.
+3. Keep operational, permission, and security constraints until their real enforcement is established. Lack of a benchmark does not justify deleting a safety or ownership rule.
+4. Keep root instructions concise. Move task-specific detail to an on-demand skill or scoped instruction file without losing a discovery path. Do not move all context into `AGENTS.md` to make loading automatic.
+5. Stop when the scoped text is accurate, concise, and discoverable. Do not turn a simple audit into an unrequested multi-run evaluation.
 
-1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.
-2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.
-3. Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.
-4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.
+## Evaluate uncertain instructions
 
-If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. When the caller only asked for an audit and pruned files across multiple docs, close with a brief next-step pointer to Step 3 for the surviving prose instead of padding the reply with an unrun plan.
+When the user requests evidence of effectiveness or a consequential instruction remains uncertain, use the brrr-mode [Eval playbook](../brrr-mode/playbooks/eval.md). If only concise required guardrails survive, or the task was a straightforward audit, finish without inventing an ablation exercise. Otherwise retain this experimental framework:
 
-## 3. Run a blinded ablation eval on surviving prose
+1. Pick one or two representative real repository tasks, with an objective rubric and automated probes for the behavior at risk. Include the specialist task when testing a specialist skill; a one-line answer does not measure a tutorial-writing standard.
+2. Set the budget and prune rule before running. For example, on a defined scoring scale, retain the larger text set only if its median improves by at least two points with no probe regressions. State what difference would change the decision and what remains a required constraint regardless of score.
+3. Use isolated inputs differing only in the guidance under test. Useful arms are **A: full current task guidance**, **B: domain-specific guidance**, and **C: minimal root guidance with optional skill material omitted**. All arms retain the same user requirements, application schemas, permissions, and actual task inputs. Test one coherent change at a time when a three-arm comparison would mix unrelated effects.
+4. For a stochastic comparison, plan three fresh isolated replicates per condition when the budget permits. Use fewer only with the resulting uncertainty stated; add runs when variability could change the decision. Hold tasks, tools, relevant context, model, and production reasoning settings fixed, and record the settings actually exposed. Do not claim independence for reused context.
+5. Audit available task-local records for input reads and leakage from sibling variants, history, or earlier runs. Distinguish files actually read from instructions supplied in context. Missing trace access is a limitation, not proof that a skill was unused.
+6. Grade outputs and built artifacts without revealing condition labels, model names, branch identities, or agent commentary that gives the treatment away. Run objective probes first. Use a fresh judge when judgment is needed and supported, inheriting the configured model; counterbalance close pairwise comparisons by reversing order. Keep the task context needed to judge the result.
 
-Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) of the **poteto-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.
+Apply the predeclared rule only within the experiment's scope. Report insufficient power, leakage, or unrepresentative tasks before making a deletion claim. Do not delete a skill simply because another task never opened it. A useful failed trial can justify fixing a type, test, or lint; it does not automatically justify adding another prose rule.
 
-1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
-2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
-3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test:
-   - Condition A has the full current instructions and skills.
-   - Condition B has domain-only instructions.
-   - Condition C has minimal root instructions only, with zero skills and zero extra docs.
-4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
-5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.
+## Deliver
 
-## 4. Report, prune by the rule, and encode failures
-
-1. Report the scorecard across Conditions A, B, and C with medians, replicate spreads, probe pass rates, and byte sizes before and after.
-2. List every doc and skill that was never opened, every leak or blinding defect found in transcripts or artifacts, and every case where extra text helped or hurt.
-3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.
-4. Convert every recurring failure mode seen across replicates into a test, type, or lint instead of adding new prose.
+Report the useful deletions, authoritative checks, preserved specialist or judgment rules, and validation actually performed. For an ablation, include each arm's median, spread, probe pass rate, instruction sizes, observed reads, and leakage or instrumentation gaps. Explain where text helped or hurt and apply the declared decision without hiding failed runs. A proposed evaluation is not a measured improvement. Complete the authorized edits and stop optional checking once the remaining risk is resolved.

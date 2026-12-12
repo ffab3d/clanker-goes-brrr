@@ -1,24 +1,28 @@
 ---
 name: no-comments
-description: "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
-disable-model-invocation: true
+description: "Review comments and suppressions in a scoped diff, remove redundant ones, and encode supported constraints when a small implementation change is justified. Use for $no-comments or a comment cleanup before review."
 ---
 
 # No comments
 
-Spawn Comment Sicko. Act on accepted findings.
+Use the caller's files or diff, otherwise the current diff against the actual base branch including uncommitted changes. Keep this pass proportional to the change. A comment cleanup does not authorize changing required behavior or broadening a refactor.
 
-Defer to Comment Sicko's fresh perspective.
+## Review and validate
 
-## Scope
+1. Review the scoped comments directly, or use a fresh reviewer when an independent pass improves coverage and delegation is available. Read the [Comment Sicko brief](../../agents/comment-sicko.md) and give a worker that path, the exact scope, and an explicit no-edits instruction. Inherit the session model. Claim independent review only when it ran; the brief is not a registered agent type.
+2. Classify findings as **remove**, **keep**, **review**, or **design**. Remove obvious narration, proven stale descriptions, dead commented-out code, and banners that add nothing. Keep legal notices, public API contracts, necessary protocol explanations, and links or rationale for constraints code cannot express. A useful explanation of why code exists is different from a paraphrase of what it does.
+3. Validate each claim against nearby code and its actual use. For thin `IMPORTANT`, `do not remove`, or workaround explanations, trace the named symbol or use [why](../why/SKILL.md) when history can settle it. A design finding names an exact symbol and a problem present today; a hypothetical future edit is not evidence of a current defect.
+4. Preserve an unverifiable external-rule comment unchanged. Report the claimed dependency, platform, vendor, or protocol rule and the source still needed. Ambiguity is a reason to investigate or keep a constraint, never permission to erase it.
+5. Inspect lint and type suppressions individually, including any the reviewer missed. Read the rule and affected code. Remove a suppression only after fixing the underlying issue or proving it unnecessary with the relevant check. A justified exception to a faulty or inapplicable rule can remain with its reason.
 
-Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree.
+## Act on accepted findings
 
-## Steps
+Reject scope escapes, application edits from a read-only reviewer, unsupported deletions, and findings that treat intentional behavior as a defect. Revert only rejected edits introduced by this cleanup. If a flawed report leaves a real coverage gap, give one focused retry or complete the check yourself; leave unresolved findings open and continue accepted work.
 
-1. Spawn `Task` with `subagent_type: "comment-sicko"`. Pass the scope. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill. Do not restate its rules. If your harness doesn't have comment-sicko registered as a subagent (any harness other than Cursor with the pstack plugin), spawn a general subagent instead: `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. Its prompt is [`references/comment-sicko.md`](references/comment-sicko.md) verbatim, then the scope. If your harness has no subagent tool, as in Pi without an extension, run that prompt yourself in a fresh pass over the scope.
-2. Inspect its report and diff. Reject application-code edits, scope escapes, exception-protected deletions, misstated `MUST KILL` reasons, and flags that treat kept intentional code as guilty. Reshape flags on our-code surprises stay actionable. Do not restore those comments. A keep survives only with proof it is about something we cannot change. Audit missed scoped lint and TypeScript suppressions. Correctness or safety suppressions stay actionable `MUST KILL`s. Restore deletions only with exact exceptions and scoped proof. Before accepting thin `IMPORTANT` or `do not remove` kills or keeps, trace their symbol or run `/why` on it. If a kill is ambiguous, do not restore. If a keep is refuted or still ambiguous, delete it, except a `REVIEW` keep about an outside rule, which stays until someone checks that rule. Report it open. Revert and rerun one rejected report with the failure named. If you reject the rerun too, revert only its rejected findings, report them open, and go on with the accepted ones.
-3. Fix trivial accepted flags directly by deleting a dead path, dropping a parameter, or using the real API. If any fix needs a shape, run `/architect` once for the accepted set and surrounding code. Stop at the sketch. Architect shapes. Step 4 implements.
-4. Implement the smallest root-cause fix in scope. Remove every named workaround. If the root cause is out of scope, land the smallest in-scope fix and report the rest open. The **principle-fix-root-causes** and **principle-redesign-from-first-principles** skills guide intent only. Neither authorizes widening the fence nor fixing instances outside it. Never bolt on symptom guards.
-5. Constraint comments say `do not remove`, `do not change wording`, or `talk to X before changing`. Leave keeps about things we cannot change. Offer the cheapest in-scope type, runtime, test, or CI lint. Wait for interactive approval. Unattended and eval require caller pre-approval. If approved, encode then delete. Otherwise delete, report the constraint open, and sketch out-of-scope work.
-6. Report the deletion count, restored comments, `REVIEW` keeps, reruns, architect sketch, fixes, encoding offers, encodings, unenforced constraints, and other open work.
+Fix a trivial accepted problem directly: remove a dead path, drop an unused parameter, use the supported API, or choose a clearer name. When an accepted set needs a new data shape or boundary, use [architect](../architect/SKILL.md) to sketch it before implementing. Apply only the smallest justified root-cause change within scope. The root-cause and first-principles skills do not authorize widening that scope.
+
+Prefer a type, assertion, behavior test, or existing gate when it expresses a supported constraint better. Respect actual ownership or approval requirements, including constraints about exact wording. Complete authorized encoding, verify it, and remove only text made redundant by that enforcement. Keep useful rationale and any unenforced constraint; do not delete it because an encoding was unavailable or not authorized. Report larger redesigns as follow-up.
+
+## Verify and report
+
+Review the final diff and run checks affected by code or suppression changes. A prose-only cleanup does not need a new test suite. Report meaningful removals, kept or restored comments, accepted design changes, encodings and their evidence, and unresolved `review` findings. Include a deletion count when useful, without treating it as a target. Preserve the user's required output format.

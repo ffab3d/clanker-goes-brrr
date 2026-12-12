@@ -1,70 +1,60 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
-disable-model-invocation: true
+description: "Layered technical-writing standard: Diátaxis structure, Google developer style, STE instruction clarity, and Global English syntax. Use for $technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
 ---
 
 # Technical writing
 
-Write so a tired engineer understands on the first read.
+Write so the intended reader understands on the first read. Identify what they need to understand or do and the required format, using the conversation and existing material when possible. The user's requested style, depth, and output contract and the project's conventions take precedence over these defaults. Apply the layers relevant to the writing task.
 
-- Cut every word that does no work.
-- Use the short, everyday word: "use", not "utilize".
-- When a rule makes a sentence worse, fix the sentence another way or leave it alone.
-- Write the real symbol, file, flag, or command name, not a synonym or a description of it.
-- Don't invent jargon. Use the words a developer would say out loud. Say what a named pattern means the first time.
+## Choose the document's purpose (Diátaxis)
 
-## Vary the rhythm
+- **Tutorial: learn by doing.** Say what the learner will build and what they need to start. Give a reliable path with visible results at useful milestones; say what the learner should see. Keep explanations focused on the step and link to deeper background.
+- **How-to: reach a goal.** Name the guide by the task, assume the reader's relevant competence, and state prerequisites. Give actions in execution order, the common case first, and branches where conditions change the route. Show how to recognize success.
+- **Reference: look up facts.** Mirror the structure of the API, command, configuration, or other subject. Give precise names, inputs, outputs, defaults, constraints, and errors where relevant. Keep it complete for its stated scope and distinguish documented behavior from speculation.
+- **Explanation: understand why.** Bound the topic and explain the design decisions, history, assumptions, constraints, alternatives, and tradeoffs that matter. Label judgment and opinion so the reader can distinguish them from established behavior.
 
-- Mix sentence lengths. Split the sentence that carries two thoughts. Keep the long sentence that carries one.
-- Have a view in explanation. Keep reference dry.
-- Be specific. Not "schema changes can cause issues" but "a column rename fails the build".
+Choose a dominant purpose. Combine supporting material when it helps the reader complete the task; split and link documents when that improves discovery or maintenance. Do not force a document into separate files merely to satisfy the categories.
 
-## Pick the mode first (Diátaxis)
+## Write to the reader (Google developer style)
 
-One document, one mode. Don't mix modes. Split and link instead.
+- Lead with the information the reader needs most. Use familiar, concrete words and the real symbol, file, flag, or command name. Define unfamiliar terms or named patterns on first use; call the same thing by the same name throughout.
+- Prefer clear actors and active verbs. Use "you" for the reader and present tense for current behavior. Use passive voice when the actor is unknown or does not matter to the explanation.
+- Write procedures as direct commands. Put a condition before its action and show the common case before exceptions. Avoid calling the procedure "easy" or telling the reader to "simply" do it; state the action and prerequisites.
+- Be specific: explain that a column rename breaks a query, rather than saying a schema change "can cause issues." Keep examples and qualifications that help the reader understand the consequence.
+- Give headings meaningful, descriptive text, normally in sentence case. Keep a coherent heading hierarchy; use one page title and avoid skipped levels unless the project's format requires otherwise.
+- Use numbered lists for ordered steps and bullets for parallel items. Introduce the list's purpose and keep items grammatically parallel. Choose tables, diagrams, or prose when they communicate the relationship more clearly.
+- Use descriptive link text that identifies the destination. Format code, paths, flags, and symbols as code; identify UI controls by their exact visible labels, normally in **bold**. Follow the project's documentation conventions when they differ.
 
-- **Tutorial: learning by doing.** Say what the learner will build. Every step produces a visible result, and you say what they should see. Explanation gets one clause and a link.
-- **How-to: steps to a goal.** Solve the reader's problem. Assume competence. Action only. Allow forks. Name the guide by the task.
-- **Reference: facts for lookup.** Only describe. Be dry, complete, and sure. Mirror the structure of the thing described.
-- **Explanation: understanding and why.** One bounded topic. Give context: design decisions, history, constraints, alternatives. Opinion is allowed here and nowhere else.
+## Make procedures clear (STE instruction rules)
 
-## Write sentences to the reader (Google developer style)
+- Give separately executable actions their own instructions. Keep each action's necessary condition and result with it; split a dense sentence when several actions or outcomes compete for attention. Sentence length is a signal to inspect, not a word limit.
+- Put a warning or prerequisite before the step it guards. State the affected operation and consequence clearly enough for the reader to choose the right action.
+- Use one term for each concept and a consistent verb for the same action. Make the object of each instruction explicit when omission could change what the reader does.
+- Keep articles, prepositions, and structural words such as "that" when they clarify the relationship. Do not shorten a procedure into telegraphic fragments that leave the actor, object, or condition unclear.
 
-- Talk to the reader as "you", in the present tense.
-- Say who does what. Passive is fine only when the actor is unknown or beside the point.
-- Write instructions as commands. Put the condition before the instruction and the common case first.
-- No buzzwords, no figurative language, no "please", and never "simply", "easy", or "quickly" in a procedure.
-- Don't pre-announce, and don't start consecutive sentences with the same phrase.
-- Link with words that say where the link goes.
-- Headings carry the point, in sentence case. One h1 per page, no skipped levels.
-- Numbered lists for sequences, bullets for everything else. Introduce a list with a complete sentence. Keep items parallel.
-- Code goes in code font. UI elements go in bold. Use serial commas. Drop "etc.".
+## Remove ambiguity (Global English)
 
-## Make statements load one at a time (STE rules)
+- Put modifiers such as "only" and "not" next to the words they modify. Check that their position expresses the intended restriction.
+- Make every "it," "they," "this," and "which" have an obvious referent. Repeat the noun when a pronoun could refer to several objects or an entire preceding clause.
+- Break up long noun strings with verbs or prepositions. Keep the technical term intact when it is the name readers need to recognize.
+- Make the scope of "and" and "or" explicit. Repeat an article or other shared word when doing so prevents a misread; use separate clauses or a list when the grouping remains unclear.
+- Prefer literal language when an idiom, abbreviation, or metaphor would require cultural knowledge or obscure a technical meaning. Preserve established terminology and the user's intended voice.
 
-- One instruction per sentence. One thought per sentence everywhere else.
-- Split instructions longer than about 20 words and other sentences longer than about 25.
-- Put the warning or condition before the step it guards.
-- Keep "the" and "a".
-- Give each word one meaning, and pick one word per action.
-- Write procedures as direct commands, never as narration and never in the passive.
-- Avoid "-ing" words where you can.
+## Preserve meaning and audience
 
-## Leave no sentence open to two readings (Global English)
+Keep facts traceable to supplied sources, implementation, or observed results. Distinguish current behavior, proposals, measurements, and expectations. Preserve meaningful uncertainty, scope, and qualifications when simplifying a sentence; do not turn an estimate or untested claim into a fact.
 
-- Keep words like "only" and "not" next to the word they change.
-- Break up long noun strings.
-- Make every "it", "they", and "this" point at one obvious thing. Never use "this" or "which" to point at a whole clause.
-- Don't drop verbs, or the small words that show structure, such as "that".
-- Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
-- Use periods, not semicolons or em dashes. No slashes, and no "(s)". Make text in parentheses a full grammatical unit.
-- Call each thing by one name, everywhere.
-- Skip idioms, colloquialisms, Latin abbreviations, and metaphors.
+Treat internal discussion, instructions, and coordination notes as drafting context. Include them in the deliverable only when relevant and appropriate for its intended readers. Product UI strings follow the product's copy guidelines; documentation rules do not replace them.
 
-## Voice and repo specifics
+Cut repetition and words that do no work, while keeping the reasoning and examples the reader needs. Vary sentence length naturally. If a style rule makes a sentence less clear, revise another way. Use the [unslop](../unslop/SKILL.md) skill when that specific prose pass is requested or useful, without requiring it for every document.
 
-- Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
-- Product UI strings are not documentation. Use your product's copy guidelines for those.
-- Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
+## Check the result
+
+Verify concrete names, paths, links, commands, examples, and factual claims against the relevant source and revision. Check prerequisites and expected results for procedures. Make counts and directory-tree claims true for the version being delivered; include the command that regenerates a generated inventory when the reader needs to maintain it.
+
+Format code snippets according to their language and repository conventions. Check that examples match the described API and label illustrative or unexecuted examples honestly. Use an existing documentation check when the change affects something it validates; a wording edit does not need unrelated runtime tests.
+
+For PR descriptions, explain the problem, the change, resulting behavior, and the evidence or limitations that help a reviewer decide. Include tables or other detail when they serve that purpose. Keep commit messages compatible with the repository's convention.
+
+Deliver the requested text or edited files. Mention unresolved factual questions or material changes to meaning; do not make the reader reconstruct the result from a report about the writing process.

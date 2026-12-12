@@ -1,21 +1,18 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
-disable-model-invocation: true
+description: "Explain how code works, including ownership, runtime flow, and module boundaries. Use for code walkthroughs, subsystem architecture, or deciding where a change belongs. Use why for motivation."
 ---
 
 # How
 
-Explore the codebase to answer "how does X work?" questions.
+Answer the user's question from the code. State a reasonable scope interpretation and explore; ask only when the ambiguity changes the answer materially.
 
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
+Build an architectural account that an engineer unfamiliar with the area can use to work in it confidently. Start at the user's entry point, trace the relevant runtime flow, and identify the modules, state owners, boundaries, and data transformations that explain the behavior. For a placement question, connect the proposed change to the owning package and abstraction boundary. Match the depth to the reader; use [why](../why/SKILL.md) for historical motivation that source alone cannot establish.
 
-## 1. Explain
+For a broad subsystem, delegate a bounded read-only exploration if the current Codex session supports it. Give the worker the question, source paths, applicable instructions, and an explicit no-edits rule. Ask for the architecture, runtime path, important boundaries, and source evidence. Inherit the session model and use the actual tool schema.
 
-Spawn one read-only general-purpose subagent that explores and explains in one pass: `Task` with `subagent_type: generalPurpose` and `readonly: true` in Cursor, `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. If your harness has no subagent tool, as in Pi without an extension, do the exploring and writing yourself. Give it the user's question and this brief:
+For a small question or without delegation, explore directly. Do not turn delegation into a prerequisite for an explanation.
 
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
+Read enough of the cited code to validate the account. Explain the mechanism in plain language, starting from the user's entry point, with links or file references for specific claims. Preserve uncertainty when the source does not establish a reason. Own the final explanation instead of forwarding an unchecked worker report.
 
-## 2. Present
-
-Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+**Reply:** the architectural explanation itself, with a representative flow or example, the important ownership and extension points, and source references. Preserve the user's requested format; do not turn an exploration into an implementation change.
