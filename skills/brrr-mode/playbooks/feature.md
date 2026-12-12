@@ -2,7 +2,7 @@
 
 Own the design, integration, and proof of the requested behavior. Delegate bounded implementation when it helps, while keeping one owner for tightly coupled code.
 
-1. State the observable outcome and constraints. Trace the affected subsystem, callers, and existing conventions before choosing a shape. Resolve routine choices from the source.
+1. State the observable outcome and constraints. Trace the affected subsystem, callers, and existing conventions before choosing a shape. Resolve routine choices from the source. If a choice remains open, follow a successful use one step further with [discovery](../../brrr-discover/SKILL.md) before naming the types. Pass the deciding example to implementers.
 2. Name the data model and its organizing structure before substantial logic: a state machine for mutually exclusive lifecycle states, a table or registry for a family of operations, or a typed domain model for repeated shape assumptions. Use **architect** for an unsettled interface, and **arena** when competing implementations can expose a meaningful tradeoff.
 3. For work with dependencies or multiple owners, record a throughput checkpoint:
    - **Blocking first steps:** schema, shared API, environment, or baseline work needed before other slices can start.

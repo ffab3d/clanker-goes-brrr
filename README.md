@@ -30,6 +30,23 @@ You can also give Codex the absolute path to this checkout's `skills/brrr-mode/S
 
 Use [`setup-pstack`](skills/setup-pstack/SKILL.md) to check the project's instructions, available tools, and verification path. It uses the active Codex model and capabilities. The [guide](docs/guide/README.md) walks through a complete task; [`brrr-help`](skills/brrr-help/SKILL.md) answers questions about which workflow fits.
 
+## When a successful fix still leaves work
+
+[**brrr-discover**](skills/brrr-discover/SKILL.md) follows the next real use before an interface or data model settles. For example, a clerk might copy every result to a script. Check what the script accepts. An existing export may be enough, or two callers might benefit from a shared operation. Try both with a duplicate display name and a denied record.
+
+Full brrr-mode keeps its explicit entry point. It consults the companion for open choices and recurring work. The companion can also be selected independently by task description where available. On a narrow repair, finish the fix. Offer a single checked improvement only when the evidence and handoff warrant it.
+
+- [Set up the companion or a project cue](docs/guide/01-setup.md#use-discovery-on-ordinary-requests)
+- [Browse examples by the work left over](skills/brrr-discover/SKILL.md#choose-by-observed-friction)
+- [Measure how often the owner has to supply the idea](docs/discovery-field-check.md)
+
+The examples are self-contained experiments, each with a reason to choose differently. The workflow itself needs no Python. To try the examples or test the optional counter from the bundle root, use Python 3.10+.
+
+```sh
+python3 -B -m doctest -v skills/brrr-discover/references/reach.md
+python3 -B -m unittest discover -s skills/brrr-discover/scripts -v
+```
+
 ## What the Codex port optimizes
 
 | Workflow risk | Response built into the workflow |

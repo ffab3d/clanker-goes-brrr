@@ -6,12 +6,21 @@ Settle the decisions that would be expensive to undo. Most routine changes can f
 
 | Need | Approach |
 |---|---|
+| Find work that could disappear before deciding on an interface | [brrr-discover](../../skills/brrr-discover/SKILL.md) |
 | Name ownership, types, and caller usage | [`architect`](../../skills/architect/SKILL.md) |
 | Compare independent solutions to one brief | [`arena`](../../skills/arena/SKILL.md) |
 | Cover independent packages or checks | [`swarm`](../../skills/swarm/SKILL.md) |
 | Challenge a concrete diff | [`interrogate`](../../skills/interrogate/SKILL.md) |
 | Settle an observable uncertainty | [Prototype playbook](../../skills/brrr-mode/playbooks/prototype.md) |
 | Coordinate several dependent changes | [Multi-phase plan](../../skills/brrr-mode/playbooks/multi-phase-plan.md) |
+
+## Follow the work past the ticket
+
+Before choosing the shape, ask what someone still has to do if the requested fix works perfectly. Follow one concrete example. In an empty project, sketch a plausible first use and keep the assumption reversible.
+
+Suppose an operator must compare two similar jobs over the phone. Walk through a lost reply, a deliberate repeat and an unrelated job. Which references should sound related, and which two must still resolve to exactly the same record? Try a second desk with overlapping labels. The [spoken reference example](../../skills/brrr-discover/references/recognize.md) shows why a useful display name and a durable identifier can have different jobs.
+
+Keep discovery small. If the person already has a working shortcut, use that evidence. If the distinction is settled by a current contract, stop. A good decision may remove a question, reuse a capability or leave the code unchanged.
 
 ## Settle the caller's view
 

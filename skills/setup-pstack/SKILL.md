@@ -11,6 +11,8 @@ Inspect the current environment and make the requested setup usable. Keep the us
 
 Follow Codex's instruction hierarchy from the repository root through the working directory, preferring `AGENTS.override.md` over `AGENTS.md` in the same directory, plus any instructions scoped to files you will touch. Honor the global instructions already loaded. Do not overwrite them with a second policy file.
 
+For ordinary engineering requests, check whether the [discovery companion](../brrr-discover/SKILL.md) is available independently or named in the project's instructions. A link to the full workflow alone supports explicit runs. See [project setup](../../docs/guide/01-setup.md#use-discovery-on-ordinary-requests) if the user wants proactive help. Preserve a choice to keep it explicit.
+
 Locate `brrr-mode` in the session's skill catalog or from a supplied path. Read its `SKILL.md`, and confirm that the sibling skills and referenced resources exist. A repository's top-level `skills/` folder is source; do not report it as installed merely because it exists.
 
 For a standard local Codex installation, repository skills are discovered under `.agents/skills/` and user skills under `~/.agents/skills/`. Follow the current environment's skill installation mechanism when it provides one. Preserve the complete bundle's relative structure, because skills reference siblings and shared docs. Use the repository README's installation instructions. Change installation or configuration only as needed for the user's setup request.

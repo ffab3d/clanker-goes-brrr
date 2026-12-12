@@ -21,6 +21,10 @@ This workflow targets **GPT-6.3 Astra, GPT-6 Luna, and GPT-6.1 Terra**. Use the 
 
 These are prompt choices for this model mix, not model selection commands or capability guarantees. Sources and comparison cases live in [model tuning](references/model-tuning.md); read it when changing or evaluating the guidance.
 
+## Before a consequential choice
+
+Before an open design settles, follow one real caller or working note beyond the ticket. On a repair, notice what the next person does with the corrected result. Silently complete “Even if this works perfectly, someone still has to …”. For an open choice or recurring work, use [discovery](../brrr-discover/SKILL.md) once. Compare an earlier action that removes work with the best small repair. Keep settled decisions closed. On a narrow fix, suggest at most one way to remove proven recurring work, with a cheap check, only if the handoff allows it. Preserve scope and output.
+
 ## Execution contract
 
 - Establish the goal and observable completion condition. Preserve required output formats, design requirements, repository conventions, and user decisions. Plan only as much as the dependencies need.

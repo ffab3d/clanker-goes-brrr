@@ -3,7 +3,7 @@
 Own the measurement story. Tie the fix to a realistic workload and comparable artifacts; source inspection alone cannot establish a speedup or a performance ceiling.
 
 1. Capture the reported workload and a repeatable baseline on the matching surface. Record relevant data size, state, concurrency, build, and environment. Use **benchmark-checklist** to identify what the number measures and how much it varies.
-2. Trace the hot path and form causal hypotheses. Try the performance mantras in order, cheapest first:
+2. Trace the hot path and form causal hypotheses. If every option tunes the same stage, [follow the next use](../../brrr-discover/SKILL.md). Compare time to the first useful answer and the total work for producers and consumers. Preserve required checks. Try the performance mantras in order, cheapest first:
    1. **Don't do it:** remove work whose result no consumer needs.
    2. **Don't do it again:** reuse a result or avoid duplicate processing.
    3. **Do it less:** reduce frequency, volume, or the number of items touched.

@@ -2,6 +2,8 @@
 
 Own the experiment design, blinding, execution, and synthesis. Use an experiment when its result can change a workflow or model decision; a mechanical fix does not require the full design below.
 
+For discovery changes, use the [field check](../../../docs/discovery-field-check.md) to measure owner intervention and retained benefit. A successful synthetic exercise cannot establish either on live projects.
+
 #### Protect the comparison
 
 - Give a candidate an organic user request with the task's real requirements, schemas, and examples. Keep evaluation-only labels, hidden grading material, sibling outputs, and the coordinator's preferred answer out of its context.

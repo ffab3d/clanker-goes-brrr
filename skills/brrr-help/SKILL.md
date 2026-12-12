@@ -30,6 +30,7 @@ Default to `brrr-mode` for an implementation request. Name a supporting skill wh
 | Explain current behavior, history, or a tradeoff | [how](../how/SKILL.md), [why](../why/SKILL.md), [teach](../teach/SKILL.md) |
 | Recover available prior context | [recall](../recall/SKILL.md) |
 | Summarize progress in this conversation | [ketchup](../ketchup/SKILL.md), [ketchup-video](../ketchup-video/SKILL.md) |
+| Find a better way when a caller still does work after success | [brrr-discover](../brrr-discover/SKILL.md) |
 | Settle ownership and interfaces | [architect](../architect/SKILL.md) |
 | Compare attempts at the same brief | [arena](../arena/SKILL.md) |
 | Cover independent scopes | [swarm](../swarm/SKILL.md) |
